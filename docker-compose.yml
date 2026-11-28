@@ -1,0 +1,22 @@
+name: rag-kb-platform
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      PYTHONUNBUFFERED: "1"
+      CHUNK_SIZE: "420"
+      CHUNK_OVERLAP: "70"
+      RRF_K: "60"
+      CANDIDATE_K: "30"
+      TOP_K: "5"
+      NO_ANSWER_THRESHOLD: "0.16"
+      NO_ANSWER_COVERAGE: "0.34"
+      USE_LLM: "false"
+      USE_SENTENCE_TRANSFORMERS: "false"
+      USE_CROSS_ENCODER: "false"
+    restart: unless-stopped

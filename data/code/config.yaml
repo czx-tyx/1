@@ -1,0 +1,27 @@
+service:
+  host: 0.0.0.0
+  port: 8000
+  workers: 1
+retrieval:
+  bm25_k1: 1.5
+  bm25_b: 0.75
+  rrf_k: 60
+  candidate_k: 30
+  top_k: 5
+  use_cross_encoder: false
+  no_answer_threshold: 0.16
+  no_answer_coverage: 0.34
+ingestion:
+  chunk_size: 420
+  chunk_overlap: 70
+  max_chunks_per_doc: 120
+evaluation:
+  metric_count: 46
+  with_ablations: true
+agent:
+  max_steps: 6
+  max_tool_calls_per_step: 2
+  tools:
+    - search_documents
+    - search_tickets
+    - search_codebase

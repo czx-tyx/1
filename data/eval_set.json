@@ -1,0 +1,3164 @@
+{
+  "generated_at": "2026-11-28T15:37:24",
+  "count": 320,
+  "categories": [
+    "long_doc",
+    "multi_hop",
+    "no_answer",
+    "paraphrase",
+    "single",
+    "synonym"
+  ],
+  "items": [
+    {
+      "id": "EVAL-0001",
+      "query": "agent_orchestrator的结论是什么，以及config有哪些关键点",
+      "relevant_doc_ids": [
+        "code::agent_orchestrator.py",
+        "code::config.yaml"
+      ],
+      "reference_answer": "\"\"\"Agent 编排示意代码：Function Calling 工具循环与自检。\"\"\" TOOLS = [\"search_documents\", \"search_tickets\", \"search_codebase\"] NO_ANSWER_THRESHOLD = 0.16 MAX_STEPS = 6 def decompose(question: st service: host: 0.0.0.0 port: 8000 workers: 1 retrieval: bm25_k1: 1.5 bm25_b: 0.75 rrf_k: 60 candidate_k: 30 top_k: 5 use_cross_encoder: false no_answer_threshol",
+      "category": "multi_hop",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0002",
+      "query": "有没有关于FastAPI_服务部署手册的记录",
+      "relevant_doc_ids": [
+        "file::FastAPI_服务部署手册"
+      ],
+      "reference_answer": "# FastAPI 服务部署手册 ## 接口 - GET /health：健康检查与索引状态。 - GET /stats：索引规模、检索路配置、重排器信息。 - POST /ingest：重新解析 data 目录并重建索引。 - POST /search：双路召回 + RRF + 重排，返回带分数的候选块。 - POST /ask：Agentic RAG 问答，返回答案、引用与每一步工具调用。 - POST /evaluate：执行 46 项指标评测并落盘报告。 ## 部署 Dockerfile 基于 python:3.11-slim，requirements.txt 安装依赖，uvico",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0003",
+      "query": "有没有关于文档解析与切分规范的记录",
+      "relevant_doc_ids": [
+        "file::文档解析与切分规范"
+      ],
+      "reference_answer": "# 文档解析与切分规范 ## 支持格式 PDF 使用 pypdf 逐页抽取文本；Word 使用 python-docx 抽取段落与表格；Excel 使用 openpyxl 逐工作表读取，表头与单元格拼成「列=值」形式；Markdown 与纯文本直接读取；工单来自 JSON；代码与 YAML 配置来自代码目录。 ## 切分策略 按标题与段落切分，每个切分块约 420 字符，块间重叠 70 字符。标题作为块的前缀写入文本，解决长文档脱离上下文后难以召回的问题。单文档最多 120 块，避免超大文件拖垮索引。 ## 质量检查 切分块长度建议在 40 到 672 字符之间；过短的碎片需要合并。解析",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0004",
+      "query": "谁在 1999 年提交了这个仓库的 GraphQL 迁移工单，配置怎么写",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0005",
+      "query": "关于排序的处理方案，权限过滤在重排之后才生效里怎么说的",
+      "relevant_doc_ids": [
+        "ticket::TKT-1010"
+      ],
+      "reference_answer": "工单编号：TKT-1010 标题：权限过滤在重排之后才生效 description：低权限用户能看到越权文档的引用标题，虽然答案正文未包含敏感信息。 status：处理中 priority：P1 root_cause：过滤条件只作用在生成阶段。 resolution：把权限过滤下沉到召回阶段，改造进行中。 owner：安全组",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0006",
+      "query": "结果自检 的说明是什么",
+      "relevant_doc_ids": [
+        "file::Agentic_RAG_多跳问答方案"
+      ],
+      "reference_answer": "# Agentic RAG 多跳问答方案 ## 问题 传统单次检索对「A 系统的超时问题在哪个工单里处理过，对应文档给出的解决方案是什么」这类多跳问题无能为力：一次检索只能命中一个事实源，且答案需要跨代码库、工单、文档三类数据源拼接。 ## 流程 1. 问题拆解：把并列或追问式问题拆成最小独立子问题，单跳问题保持一步。 2. 多轮检索：每个子问题通过 Function Calling 选择工具。工具共三个：search_documents（研发文档）、search_tickets（历史工单与缺陷）、search_codebase（代码与配置）。 3. 结果自检：检查证据分数与关键词覆盖率；",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0007",
+      "query": "有没有关于config的记录",
+      "relevant_doc_ids": [
+        "code::config.yaml"
+      ],
+      "reference_answer": "service: host: 0.0.0.0 port: 8000 workers: 1 retrieval: bm25_k1: 1.5 bm25_b: 0.75 rrf_k: 60 candidate_k: 30 top_k: 5 use_cross_encoder: false no_answer_threshold: 0.16 ingestion: chunk_size: 420 chunk_overlap: 70 max_chunks_per_doc: 120 evaluation: metric_count: 46 with",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0008",
+      "query": "请介绍一下FastAPI_服务部署手册",
+      "relevant_doc_ids": [
+        "file::FastAPI_服务部署手册"
+      ],
+      "reference_answer": "# FastAPI 服务部署手册 ## 接口 - GET /health：健康检查与索引状态。 - GET /stats：索引规模、检索路配置、重排器信息。 - POST /ingest：重新解析 data 目录并重建索引。 - POST /search：双路召回 + RRF + 重排，返回带分数的候选块。 - POST /ask：Agentic RAG 问答，返回答案、引用与每一步工具调用。 - POST /evaluate：执行 46 项指标评测并落盘报告。 ## 部署 Dockerfile 基于 python:3.11-slim，requirements.txt 安装依赖，uvico",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0009",
+      "query": "从知识库里查一下文档级权限过滤的具体结论",
+      "relevant_doc_ids": [
+        "file::接口鉴权与权限设计"
+      ],
+      "reference_answer": "# 接口鉴权与权限设计 ## 认证方式 所有写接口（/ingest、/evaluate）需要 Bearer Token；读接口默认开放，但支持按空间做文档级权限过滤。Function Calling 的工具调用继承调用者身份。 ## 角色 admin 可重建索引和运行评测；editor 可上传文档；viewer 只能检索和问答。权限过滤在召回阶段生效，避免越权内容进入重排和答案。 ## 审计 每次问答记录问题、工具调用链、引用文档与耗时；评测报告保留 baseline 对比结果，便于追踪改动影响。",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0010",
+      "query": "请介绍一下知识库运营FAQ",
+      "relevant_doc_ids": [
+        "file::知识库运营FAQ"
+      ],
+      "reference_answer": "# 知识库运营 FAQ ## 如何新增文档 把 PDF、Word、Excel 或 Markdown 放入 data/documents 目录，调用 POST /ingest 重建索引。索引重建是原子替换，查询期间不需要停机。 ## 检索效果差怎么办 先确认问题里是否包含文档中的专有名词或编号；如果是同义改写，检查同义词表是否覆盖该表达。长文档问题可以补上章节标题。必要时把 CANDIDATE_K 从 30 调到 50。 ## 为什么回答是拒答 证据分低于 0.16 或关键词覆盖率低于 0.12 时会触发拒答。可以补充更具体的关键词，或确认文档是否真的收录在知识库中。 ## 工单和代码也",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0011",
+      "query": "研发效能年度报告_长文档的结论是什么，以及缓存与性能优化有哪些关键点",
+      "relevant_doc_ids": [
+        "file::研发效能年度报告_长文档",
+        "file::缓存与性能优化"
+      ],
+      "reference_answer": "# 研发效能年度报告（长文档样例） ## 一、年度概览 本年度研发中心共交付 142 个需求，平均交付周期 6.4 天，较上年缩短 18%。自动化测试覆盖率由 61% 提升至 84%。知识库累计接入 1200 份文档，约 400 万字。 ## 二、检索平台建设 ### 2.1 召回改造 单一向量召回在长文档与同义改写场景漏召明显。全年完成 BM25 与向 # 缓存与性能优化 ## 延迟分布 单机 QPS 45、P95 延迟 1.8 秒；纯检索 P95 低于 120 毫秒。主要耗时在重排与 Agent 多轮工具调用。 ## 优化手段 - BM25 倒排表与向量矩阵在进程启动时一次性构建，查询期只读。 - 同义词扩展结果使用 LRU 缓存，缓存 10 万条查询。 - 评测中的消融实验可以关闭，避免重复检索放大",
+      "category": "multi_hop",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0012",
+      "query": "P95 延迟对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::FastAPI_服务部署手册"
+      ],
+      "reference_answer": "# FastAPI 服务部署手册 ## 接口 - GET /health：健康检查与索引状态。 - GET /stats：索引规模、检索路配置、重排器信息。 - POST /ingest：重新解析 data 目录并重建索引。 - POST /search：双路召回 + RRF + 重排，返回带分数的候选块。 - POST /ask：Agentic RAG 问答，返回答案、引用与每一步工具调用。 - POST /evaluate：执行 46 项指标评测并落盘报告。 ## 部署 Dockerfile 基于 python:3.11-slim，requirements.txt 安装依赖，uvico",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0013",
+      "query": "工单和代码索引 的说明是什么",
+      "relevant_doc_ids": [
+        "file::知识库运营FAQ"
+      ],
+      "reference_answer": "# 知识库运营 FAQ ## 如何新增文档 把 PDF、Word、Excel 或 Markdown 放入 data/documents 目录，调用 POST /ingest 重建索引。索引重建是原子替换，查询期间不需要停机。 ## 检索效果差怎么办 先确认问题里是否包含文档中的专有名词或编号；如果是同义改写，检查同义词表是否覆盖该表达。长文档问题可以补上章节标题。必要时把 CANDIDATE_K 从 30 调到 50。 ## 为什么回答是拒答 证据分低于 0.16 或关键词覆盖率低于 0.12 时会触发拒答。可以补充更具体的关键词，或确认文档是否真的收录在知识库中。 ## 工单和代码也",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0014",
+      "query": "帮我梳理一下长文档章节问题召回错误的关键要点",
+      "relevant_doc_ids": [
+        "ticket::TKT-1008"
+      ],
+      "reference_answer": "工单编号：TKT-1008 标题：长文档章节问题召回错误 description：年度报告中的「评测体系」章节问题召回到了「年度概览」，章节标题没有进入切分块。 status：已解决 priority：P2 root_cause：切分时丢弃了标题上下文。 resolution：切分块文本前缀加入标题路径，长文档 Recall@5 提升明显。 owner：检索组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0015",
+      "query": "权限过滤在重排之后才生效的处理结论是什么",
+      "relevant_doc_ids": [
+        "ticket::TKT-1010"
+      ],
+      "reference_answer": "工单编号：TKT-1010 标题：权限过滤在重排之后才生效 description：低权限用户能看到越权文档的引用标题，虽然答案正文未包含敏感信息。 status：处理中 priority：P1 root_cause：过滤条件只作用在生成阶段。 resolution：把权限过滤下沉到召回阶段，改造进行中。 owner：安全组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0016",
+      "query": "帮我梳理一下无答案拒答策略的关键要点",
+      "relevant_doc_ids": [
+        "file::无答案拒答策略"
+      ],
+      "reference_answer": "# 无答案拒答策略 ## 为什么要拒答 知识库问答里最危险的不是检索不到，而是检索不到还编造答案。改造前无答案场景误答率 23%，用户会把它当成权威结论。 ## 判定规则 1. 重排后的最高证据分低于阈值 0.16，判定无答案。 2. 问题关键词在证据中的覆盖率低于 0.12，判定为答非所问并触发改写重试。 3. Agent 所有工具均无命中时直接拒答，不再调用生成模型。 ## 拒答文案 统一返回「未在知识库中找到与问题相关的可靠依据，建议补充更具体的关键词或人工确认」，并保留工具调用轨迹供排查。 ## 效果 误答率由 23% 降至 9%。no_answer_false_positiv",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0017",
+      "query": "从知识库里查一下retrieval_service的具体结论",
+      "relevant_doc_ids": [
+        "code::retrieval_service.py"
+      ],
+      "reference_answer": "\"\"\"检索服务示意代码：双路召回 + RRF 融合 + 重排。\"\"\" from dataclasses import dataclass @dataclass class RetrievalConfig: bm25_k1: float = 1.5 bm25_b: float = 0.75 rrf_k: int = 60 candidate_k: int = 30 top_k: int = 5 use_cross_encoder: bool = False def rrf_fuse(rank_lists: list[list[str]],",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0018",
+      "query": "无答案误答率 的说明是什么",
+      "relevant_doc_ids": [
+        "file::混合检索架构设计"
+      ],
+      "reference_answer": "# 混合检索架构设计 ## 背景与目标 单一向量召回在长文档和同义改写场景存在漏召：长文档被切块后语义被稀释，用户用「页面卡顿」提问而文档写的是「接口响应延迟」时，稠密向量相似度不足。改造目标是在不增加过多延迟的前提下提升召回率与无答案场景的拒答准确率。 ## 双路召回 - BM25 路：Okapi BM25，k1=1.5，b=0.75，负责精确关键词、编号、错误码、专有名词的命中。 - 向量路：默认使用 TF-IDF 稀疏向量加同义词扩展，可选切换 sentence-transformers 稠密向量（BGE-small-zh）。向量路负责语义近似与同义改写。 - 中文分词采用单字加二元",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0019",
+      "query": "权限过滤在重排之后才生效 的说明是什么",
+      "relevant_doc_ids": [
+        "ticket::TKT-1010"
+      ],
+      "reference_answer": "工单编号：TKT-1010 标题：权限过滤在重排之后才生效 description：低权限用户能看到越权文档的引用标题，虽然答案正文未包含敏感信息。 status：处理中 priority：P1 root_cause：过滤条件只作用在生成阶段。 resolution：把权限过滤下沉到召回阶段，改造进行中。 owner：安全组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0020",
+      "query": "帮我梳理一下RAGAS 回归未拦住指标退化的关键要点",
+      "relevant_doc_ids": [
+        "ticket::TKT-1009"
+      ],
+      "reference_answer": "工单编号：TKT-1009 标题：RAGAS 回归未拦住指标退化 description：一次改动后 recall@5 下降 4 个点，但人工评审到第三轮才发现。 status：已解决 priority：P2 root_cause：缺少 baseline 自动对比。 resolution：评测流水线支持传入 baseline 报告，自动计算 regression_pass_rate。 owner：评测组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0021",
+      "query": "接口列表 的说明是什么",
+      "relevant_doc_ids": [
+        "file::FastAPI_服务部署手册"
+      ],
+      "reference_answer": "# FastAPI 服务部署手册 ## 接口 - GET /health：健康检查与索引状态。 - GET /stats：索引规模、检索路配置、重排器信息。 - POST /ingest：重新解析 data 目录并重建索引。 - POST /search：双路召回 + RRF + 重排，返回带分数的候选块。 - POST /ask：Agentic RAG 问答，返回答案、引用与每一步工具调用。 - POST /evaluate：执行 46 项指标评测并落盘报告。 ## 部署 Dockerfile 基于 python:3.11-slim，requirements.txt 安装依赖，uvico",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0022",
+      "query": "请给出不存在的配置参数 quantum_cache_size 的默认值，配置怎么写",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0023",
+      "query": "Excel 文档导入后表格内容丢失对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "ticket::TKT-1005"
+      ],
+      "reference_answer": "工单编号：TKT-1005 标题：Excel 文档导入后表格内容丢失 description：导入带公式的 Excel 后，评测表内容为空，检索不到指标数值。 status：处理中 priority：P2 root_cause：openpyxl 读取公式单元格时未使用 data_only 缓存值。 resolution：改用 data_only=true 读取缓存值，待回归验证。 owner：平台组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0024",
+      "query": "帮我梳理一下多跳问题只回答了一半的关键要点",
+      "relevant_doc_ids": [
+        "ticket::TKT-1004"
+      ],
+      "reference_answer": "工单编号：TKT-1004 标题：多跳问题只回答了一半 description：问题同时涉及工单处理结论和文档解决方案，单次检索只命中工单，答案缺少文档侧依据。 status：已解决 priority：P2 root_cause：单次检索无法跨数据源拼接事实。 resolution：上线 Agentic RAG，问题拆解后分别调用工单与文档工具，正确率提升至 82%。 owner：Agent 组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0025",
+      "query": "BM25 与向量双路召回对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::混合检索架构设计"
+      ],
+      "reference_answer": "# 混合检索架构设计 ## 背景与目标 单一向量召回在长文档和同义改写场景存在漏召：长文档被切块后语义被稀释，用户用「页面卡顿」提问而文档写的是「接口响应延迟」时，稠密向量相似度不足。改造目标是在不增加过多延迟的前提下提升召回率与无答案场景的拒答准确率。 ## 双路召回 - BM25 路：Okapi BM25，k1=1.5，b=0.75，负责精确关键词、编号、错误码、专有名词的命中。 - 向量路：默认使用 TF-IDF 稀疏向量加同义词扩展，可选切换 sentence-transformers 稠密向量（BGE-small-zh）。向量路负责语义近似与同义改写。 - 中文分词采用单字加二元",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0026",
+      "query": "关于排序的处理方案，FastAPI_服务部署手册里怎么说的",
+      "relevant_doc_ids": [
+        "file::FastAPI_服务部署手册"
+      ],
+      "reference_answer": "# FastAPI 服务部署手册 ## 接口 - GET /health：健康检查与索引状态。 - GET /stats：索引规模、检索路配置、重排器信息。 - POST /ingest：重新解析 data 目录并重建索引。 - POST /search：双路召回 + RRF + 重排，返回带分数的候选块。 - POST /ask：Agentic RAG 问答，返回答案、引用与每一步工具调用。 - POST /evaluate：执行 46 项指标评测并落盘报告。 ## 部署 Dockerfile 基于 python:3.11-slim，requirements.txt 安装依赖，uvico",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0027",
+      "query": "关于缺陷的处理方案，多跳问题只回答了一半里怎么说的",
+      "relevant_doc_ids": [
+        "ticket::TKT-1004"
+      ],
+      "reference_answer": "工单编号：TKT-1004 标题：多跳问题只回答了一半 description：问题同时涉及工单处理结论和文档解决方案，单次检索只命中工单，答案缺少文档侧依据。 status：已解决 priority：P2 root_cause：单次检索无法跨数据源拼接事实。 resolution：上线 Agentic RAG，问题拆解后分别调用工单与文档工具，正确率提升至 82%。 owner：Agent 组",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0028",
+      "query": "内部区块链钱包的私钥轮换规范在哪里",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0029",
+      "query": "帮我梳理一下RAGAS_评测指标说明的关键要点",
+      "relevant_doc_ids": [
+        "file::RAGAS_评测指标说明"
+      ],
+      "reference_answer": "# RAGAS 评测指标说明 ## 自动化流水线 每次代码或索引改动自动执行 46 项指标，覆盖检索、RAGAS 生成质量、Agent 行为、鲁棒性、工程性能与消融对比六大类。人工验证耗时由 3 小时压缩至 8 分钟，支撑 9 轮迭代。 ## 核心指标 - 检索类：Recall@1/3/5/10、Precision@5/10、MRR@10、MAP@10、NDCG@5/10、HitRate、上下文多样性。 - RAGAS 类：faithfulness（忠实度）、answer_relevancy（答案相关性）、context_precision（上下文精确率）、context_recall（上",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0030",
+      "query": "从知识库里查一下重排模型的具体结论",
+      "relevant_doc_ids": [
+        "file::混合检索架构设计"
+      ],
+      "reference_answer": "# 混合检索架构设计 ## 背景与目标 单一向量召回在长文档和同义改写场景存在漏召：长文档被切块后语义被稀释，用户用「页面卡顿」提问而文档写的是「接口响应延迟」时，稠密向量相似度不足。改造目标是在不增加过多延迟的前提下提升召回率与无答案场景的拒答准确率。 ## 双路召回 - BM25 路：Okapi BM25，k1=1.5，b=0.75，负责精确关键词、编号、错误码、专有名词的命中。 - 向量路：默认使用 TF-IDF 稀疏向量加同义词扩展，可选切换 sentence-transformers 稠密向量（BGE-small-zh）。向量路负责语义近似与同义改写。 - 中文分词采用单字加二元",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0031",
+      "query": "关于知识库的处理方案，Agentic_RAG_多跳问答方案里怎么说的",
+      "relevant_doc_ids": [
+        "file::Agentic_RAG_多跳问答方案"
+      ],
+      "reference_answer": "# Agentic RAG 多跳问答方案 ## 问题 传统单次检索对「A 系统的超时问题在哪个工单里处理过，对应文档给出的解决方案是什么」这类多跳问题无能为力：一次检索只能命中一个事实源，且答案需要跨代码库、工单、文档三类数据源拼接。 ## 流程 1. 问题拆解：把并列或追问式问题拆成最小独立子问题，单跳问题保持一步。 2. 多轮检索：每个子问题通过 Function Calling 选择工具。工具共三个：search_documents（研发文档）、search_tickets（历史工单与缺陷）、search_codebase（代码与配置）。 3. 结果自检：检查证据分数与关键词覆盖率；",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0032",
+      "query": "帮我梳理一下研发效能年度报告_长文档的关键要点",
+      "relevant_doc_ids": [
+        "file::研发效能年度报告_长文档"
+      ],
+      "reference_answer": "# 研发效能年度报告（长文档样例） ## 一、年度概览 本年度研发中心共交付 142 个需求，平均交付周期 6.4 天，较上年缩短 18%。自动化测试覆盖率由 61% 提升至 84%。知识库累计接入 1200 份文档，约 400 万字。 ## 二、检索平台建设 ### 2.1 召回改造 单一向量召回在长文档与同义改写场景漏召明显。全年完成 BM25 与向量双路召回改造，使用 RRF 融合，k 取 60，候选池 30 条。Recall@5 从 71% 提升到 89%。 ### 2.2 重排模型 接入 bge-reranker-base 交叉编码器；CPU 环境下使用多特征重排降级方案。重排",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0033",
+      "query": "关于搜索的处理方案，长文档章节问题召回错误里怎么说的",
+      "relevant_doc_ids": [
+        "ticket::TKT-1008"
+      ],
+      "reference_answer": "工单编号：TKT-1008 标题：长文档章节问题召回错误 description：年度报告中的「评测体系」章节问题召回到了「年度概览」，章节标题没有进入切分块。 status：已解决 priority：P2 root_cause：切分时丢弃了标题上下文。 resolution：切分块文本前缀加入标题路径，长文档 Recall@5 提升明显。 owner：检索组",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0034",
+      "query": "年度报告里的评测体系部分讲了什么",
+      "relevant_doc_ids": [
+        "file::研发效能年度报告_长文档"
+      ],
+      "reference_answer": "# 研发效能年度报告（长文档样例） ## 一、年度概览 本年度研发中心共交付 142 个需求，平均交付周期 6.4 天，较上年缩短 18%。自动化测试覆盖率由 61% 提升至 84%。知识库累计接入 1200 份文档，约 400 万字。 ## 二、检索平台建设 ### 2.1 召回改造 单一向量召回在长文档与同义改写场景漏召明显。全年完成 BM25 与向量双路召回改造，使用 RRF 融合，k 取 60，候选池 30 条。Recall@5 从 71% 提升到 89%。 ### 2.2 重排模型 接入 bge-reranker-base 交叉编码器；CPU 环境下使用多特征重排降级方案。重排单独贡献约 6 个百分点的 Recall@5 提升。 ### 2.3 无答案治理 无答案场景误答率由 23% 降到 9%，通过证据分数阈值与关键词覆盖率双重判定实现。 ## 三、Agent 能力建",
+      "category": "long_doc",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0035",
+      "query": "谁在 1999 年提交了这个仓库的 GraphQL 迁移工单，请给出准确出处",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0036",
+      "query": "同义改写问法召回不到目标文档 的说明是什么",
+      "relevant_doc_ids": [
+        "ticket::TKT-1002"
+      ],
+      "reference_answer": "工单编号：TKT-1002 标题：同义改写问法召回不到目标文档 description：文档写的是接口响应延迟，用户问页面卡顿，纯向量检索 Top5 未命中目标文档。 status：已解决 priority：P2 root_cause：单一向量召回对字面无交集的中文表达敏感。 resolution：改造为 BM25 + 向量双路召回，RRF 融合后 Recall@5 提升至 89%。 owner：检索组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0037",
+      "query": "公司 2035 年的 Mars colony 排期如何，相关指标是多少",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0038",
+      "query": "从知识库里查一下Docker 部署的具体结论",
+      "relevant_doc_ids": [
+        "file::FastAPI_服务部署手册"
+      ],
+      "reference_answer": "# FastAPI 服务部署手册 ## 接口 - GET /health：健康检查与索引状态。 - GET /stats：索引规模、检索路配置、重排器信息。 - POST /ingest：重新解析 data 目录并重建索引。 - POST /search：双路召回 + RRF + 重排，返回带分数的候选块。 - POST /ask：Agentic RAG 问答，返回答案、引用与每一步工具调用。 - POST /evaluate：执行 46 项指标评测并落盘报告。 ## 部署 Dockerfile 基于 python:3.11-slim，requirements.txt 安装依赖，uvico",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0039",
+      "query": "关键词覆盖率对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::无答案拒答策略"
+      ],
+      "reference_answer": "# 无答案拒答策略 ## 为什么要拒答 知识库问答里最危险的不是检索不到，而是检索不到还编造答案。改造前无答案场景误答率 23%，用户会把它当成权威结论。 ## 判定规则 1. 重排后的最高证据分低于阈值 0.16，判定无答案。 2. 问题关键词在证据中的覆盖率低于 0.12，判定为答非所问并触发改写重试。 3. Agent 所有工具均无命中时直接拒答，不再调用生成模型。 ## 拒答文案 统一返回「未在知识库中找到与问题相关的可靠依据，建议补充更具体的关键词或人工确认」，并保留工具调用轨迹供排查。 ## 效果 误答率由 23% 降至 9%。no_answer_false_positiv",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0040",
+      "query": "同义改写问法召回不到目标文档中有哪些值得关注的内容",
+      "relevant_doc_ids": [
+        "ticket::TKT-1002"
+      ],
+      "reference_answer": "工单编号：TKT-1002 标题：同义改写问法召回不到目标文档 description：文档写的是接口响应延迟，用户问页面卡顿，纯向量检索 Top5 未命中目标文档。 status：已解决 priority：P2 root_cause：单一向量召回对字面无交集的中文表达敏感。 resolution：改造为 BM25 + 向量双路召回，RRF 融合后 Recall@5 提升至 89%。 owner：检索组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0041",
+      "query": "从知识库里查一下延迟分布的具体结论",
+      "relevant_doc_ids": [
+        "file::缓存与性能优化"
+      ],
+      "reference_answer": "# 缓存与性能优化 ## 延迟分布 单机 QPS 45、P95 延迟 1.8 秒；纯检索 P95 低于 120 毫秒。主要耗时在重排与 Agent 多轮工具调用。 ## 优化手段 - BM25 倒排表与向量矩阵在进程启动时一次性构建，查询期只读。 - 同义词扩展结果使用 LRU 缓存，缓存 10 万条查询。 - 评测中的消融实验可以关闭，避免重复检索放大耗时。 - 稠密向量与交叉编码器按需加载，默认离线模式不依赖 GPU。 ## 容量规划 1200 份文档约 400 万字，切分后约 1.2 万块；内存占用主要来自 TF-IDF 词表与倒排索引，单机 4GB 内存可承载。",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0042",
+      "query": "agent_orchestrator 的说明是什么",
+      "relevant_doc_ids": [
+        "code::agent_orchestrator.py"
+      ],
+      "reference_answer": "\"\"\"Agent 编排示意代码：Function Calling 工具循环与自检。\"\"\" TOOLS = [\"search_documents\", \"search_tickets\", \"search_codebase\"] NO_ANSWER_THRESHOLD = 0.16 MAX_STEPS = 6 def decompose(question: str) -> list[str]: \"\"\"把并列问题拆成子问题，单跳问题保持一步。\"\"\" parts = [p.strip() for p in question.split(\"；\") if p.strip()] re",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0043",
+      "query": "关于缺陷的处理方案，扫描版 PDF 解析为空里怎么说的",
+      "relevant_doc_ids": [
+        "ticket::TKT-1006"
+      ],
+      "reference_answer": "工单编号：TKT-1006 标题：扫描版 PDF 解析为空 description：部分老版制度 PDF 是扫描件，pypdf 抽取不到文本层，索引里没有内容。 status：处理中 priority：P3 root_cause：源文件没有文本层。 resolution：评估接入 OCR 前置流程。 owner：平台组",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0044",
+      "query": "权限过滤在重排之后才生效对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "ticket::TKT-1010"
+      ],
+      "reference_answer": "工单编号：TKT-1010 标题：权限过滤在重排之后才生效 description：低权限用户能看到越权文档的引用标题，虽然答案正文未包含敏感信息。 status：处理中 priority：P1 root_cause：过滤条件只作用在生成阶段。 resolution：把权限过滤下沉到召回阶段，改造进行中。 owner：安全组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0045",
+      "query": "帮我梳理一下FastAPI_服务部署手册的关键要点",
+      "relevant_doc_ids": [
+        "file::FastAPI_服务部署手册"
+      ],
+      "reference_answer": "# FastAPI 服务部署手册 ## 接口 - GET /health：健康检查与索引状态。 - GET /stats：索引规模、检索路配置、重排器信息。 - POST /ingest：重新解析 data 目录并重建索引。 - POST /search：双路召回 + RRF + 重排，返回带分数的候选块。 - POST /ask：Agentic RAG 问答，返回答案、引用与每一步工具调用。 - POST /evaluate：执行 46 项指标评测并落盘报告。 ## 部署 Dockerfile 基于 python:3.11-slim，requirements.txt 安装依赖，uvico",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0046",
+      "query": "长文档章节问题召回错误的处理结论是什么",
+      "relevant_doc_ids": [
+        "ticket::TKT-1008"
+      ],
+      "reference_answer": "工单编号：TKT-1008 标题：长文档章节问题召回错误 description：年度报告中的「评测体系」章节问题召回到了「年度概览」，章节标题没有进入切分块。 status：已解决 priority：P2 root_cause：切分时丢弃了标题上下文。 resolution：切分块文本前缀加入标题路径，长文档 Recall@5 提升明显。 owner：检索组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0047",
+      "query": "Excel 文档导入后表格内容丢失的处理结论是什么",
+      "relevant_doc_ids": [
+        "ticket::TKT-1005"
+      ],
+      "reference_answer": "工单编号：TKT-1005 标题：Excel 文档导入后表格内容丢失 description：导入带公式的 Excel 后，评测表内容为空，检索不到指标数值。 status：处理中 priority：P2 root_cause：openpyxl 读取公式单元格时未使用 data_only 缓存值。 resolution：改用 data_only=true 读取缓存值，待回归验证。 owner：平台组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0048",
+      "query": "帮我梳理一下Agentic_RAG_多跳问答方案的关键要点",
+      "relevant_doc_ids": [
+        "file::Agentic_RAG_多跳问答方案"
+      ],
+      "reference_answer": "# Agentic RAG 多跳问答方案 ## 问题 传统单次检索对「A 系统的超时问题在哪个工单里处理过，对应文档给出的解决方案是什么」这类多跳问题无能为力：一次检索只能命中一个事实源，且答案需要跨代码库、工单、文档三类数据源拼接。 ## 流程 1. 问题拆解：把并列或追问式问题拆成最小独立子问题，单跳问题保持一步。 2. 多轮检索：每个子问题通过 Function Calling 选择工具。工具共三个：search_documents（研发文档）、search_tickets（历史工单与缺陷）、search_codebase（代码与配置）。 3. 结果自检：检查证据分数与关键词覆盖率；",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0049",
+      "query": "BM25 与向量双路召回 的说明是什么",
+      "relevant_doc_ids": [
+        "file::混合检索架构设计"
+      ],
+      "reference_answer": "# 混合检索架构设计 ## 背景与目标 单一向量召回在长文档和同义改写场景存在漏召：长文档被切块后语义被稀释，用户用「页面卡顿」提问而文档写的是「接口响应延迟」时，稠密向量相似度不足。改造目标是在不增加过多延迟的前提下提升召回率与无答案场景的拒答准确率。 ## 双路召回 - BM25 路：Okapi BM25，k1=1.5，b=0.75，负责精确关键词、编号、错误码、专有名词的命中。 - 向量路：默认使用 TF-IDF 稀疏向量加同义词扩展，可选切换 sentence-transformers 稠密向量（BGE-small-zh）。向量路负责语义近似与同义改写。 - 中文分词采用单字加二元",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0050",
+      "query": "稠密向量按需加载 的说明是什么",
+      "relevant_doc_ids": [
+        "file::缓存与性能优化"
+      ],
+      "reference_answer": "# 缓存与性能优化 ## 延迟分布 单机 QPS 45、P95 延迟 1.8 秒；纯检索 P95 低于 120 毫秒。主要耗时在重排与 Agent 多轮工具调用。 ## 优化手段 - BM25 倒排表与向量矩阵在进程启动时一次性构建，查询期只读。 - 同义词扩展结果使用 LRU 缓存，缓存 10 万条查询。 - 评测中的消融实验可以关闭，避免重复检索放大耗时。 - 稠密向量与交叉编码器按需加载，默认离线模式不依赖 GPU。 ## 容量规划 1200 份文档约 400 万字，切分后约 1.2 万块；内存占用主要来自 TF-IDF 词表与倒排索引，单机 4GB 内存可承载。",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0051",
+      "query": "从知识库里查一下P95 延迟的具体结论",
+      "relevant_doc_ids": [
+        "file::FastAPI_服务部署手册"
+      ],
+      "reference_answer": "# FastAPI 服务部署手册 ## 接口 - GET /health：健康检查与索引状态。 - GET /stats：索引规模、检索路配置、重排器信息。 - POST /ingest：重新解析 data 目录并重建索引。 - POST /search：双路召回 + RRF + 重排，返回带分数的候选块。 - POST /ask：Agentic RAG 问答，返回答案、引用与每一步工具调用。 - POST /evaluate：执行 46 项指标评测并落盘报告。 ## 部署 Dockerfile 基于 python:3.11-slim，requirements.txt 安装依赖，uvico",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0052",
+      "query": "结果自检对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::Agentic_RAG_多跳问答方案"
+      ],
+      "reference_answer": "# Agentic RAG 多跳问答方案 ## 问题 传统单次检索对「A 系统的超时问题在哪个工单里处理过，对应文档给出的解决方案是什么」这类多跳问题无能为力：一次检索只能命中一个事实源，且答案需要跨代码库、工单、文档三类数据源拼接。 ## 流程 1. 问题拆解：把并列或追问式问题拆成最小独立子问题，单跳问题保持一步。 2. 多轮检索：每个子问题通过 Function Calling 选择工具。工具共三个：search_documents（研发文档）、search_tickets（历史工单与缺陷）、search_codebase（代码与配置）。 3. 结果自检：检查证据分数与关键词覆盖率；",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0053",
+      "query": "请介绍一下混合检索架构设计",
+      "relevant_doc_ids": [
+        "file::混合检索架构设计"
+      ],
+      "reference_answer": "# 混合检索架构设计 ## 背景与目标 单一向量召回在长文档和同义改写场景存在漏召：长文档被切块后语义被稀释，用户用「页面卡顿」提问而文档写的是「接口响应延迟」时，稠密向量相似度不足。改造目标是在不增加过多延迟的前提下提升召回率与无答案场景的拒答准确率。 ## 双路召回 - BM25 路：Okapi BM25，k1=1.5，b=0.75，负责精确关键词、编号、错误码、专有名词的命中。 - 向量路：默认使用 TF-IDF 稀疏向量加同义词扩展，可选切换 sentence-transformers 稠密向量（BGE-small-zh）。向量路负责语义近似与同义改写。 - 中文分词采用单字加二元",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0054",
+      "query": "关于缺陷的处理方案，长文档章节问题召回错误里怎么说的",
+      "relevant_doc_ids": [
+        "ticket::TKT-1008"
+      ],
+      "reference_answer": "工单编号：TKT-1008 标题：长文档章节问题召回错误 description：年度报告中的「评测体系」章节问题召回到了「年度概览」，章节标题没有进入切分块。 status：已解决 priority：P2 root_cause：切分时丢弃了标题上下文。 resolution：切分块文本前缀加入标题路径，长文档 Recall@5 提升明显。 owner：检索组",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0055",
+      "query": "公司 2035 年的 Mars colony 排期如何，有没有历史工单",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0056",
+      "query": "faithfulness 忠实度对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::RAGAS_评测指标说明"
+      ],
+      "reference_answer": "# RAGAS 评测指标说明 ## 自动化流水线 每次代码或索引改动自动执行 46 项指标，覆盖检索、RAGAS 生成质量、Agent 行为、鲁棒性、工程性能与消融对比六大类。人工验证耗时由 3 小时压缩至 8 分钟，支撑 9 轮迭代。 ## 核心指标 - 检索类：Recall@1/3/5/10、Precision@5/10、MRR@10、MAP@10、NDCG@5/10、HitRate、上下文多样性。 - RAGAS 类：faithfulness（忠实度）、answer_relevancy（答案相关性）、context_precision（上下文精确率）、context_recall（上",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0057",
+      "query": "关于排序的处理方案，缓存与性能优化里怎么说的",
+      "relevant_doc_ids": [
+        "file::缓存与性能优化"
+      ],
+      "reference_answer": "# 缓存与性能优化 ## 延迟分布 单机 QPS 45、P95 延迟 1.8 秒；纯检索 P95 低于 120 毫秒。主要耗时在重排与 Agent 多轮工具调用。 ## 优化手段 - BM25 倒排表与向量矩阵在进程启动时一次性构建，查询期只读。 - 同义词扩展结果使用 LRU 缓存，缓存 10 万条查询。 - 评测中的消融实验可以关闭，避免重复检索放大耗时。 - 稠密向量与交叉编码器按需加载，默认离线模式不依赖 GPU。 ## 容量规划 1200 份文档约 400 万字，切分后约 1.2 万块；内存占用主要来自 TF-IDF 词表与倒排索引，单机 4GB 内存可承载。",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0058",
+      "query": "LRU 缓存对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::缓存与性能优化"
+      ],
+      "reference_answer": "# 缓存与性能优化 ## 延迟分布 单机 QPS 45、P95 延迟 1.8 秒；纯检索 P95 低于 120 毫秒。主要耗时在重排与 Agent 多轮工具调用。 ## 优化手段 - BM25 倒排表与向量矩阵在进程启动时一次性构建，查询期只读。 - 同义词扩展结果使用 LRU 缓存，缓存 10 万条查询。 - 评测中的消融实验可以关闭，避免重复检索放大耗时。 - 稠密向量与交叉编码器按需加载，默认离线模式不依赖 GPU。 ## 容量规划 1200 份文档约 400 万字，切分后约 1.2 万块；内存占用主要来自 TF-IDF 词表与倒排索引，单机 4GB 内存可承载。",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0059",
+      "query": "拒答阈值 0.16 的说明是什么",
+      "relevant_doc_ids": [
+        "file::无答案拒答策略"
+      ],
+      "reference_answer": "# 无答案拒答策略 ## 为什么要拒答 知识库问答里最危险的不是检索不到，而是检索不到还编造答案。改造前无答案场景误答率 23%，用户会把它当成权威结论。 ## 判定规则 1. 重排后的最高证据分低于阈值 0.16，判定无答案。 2. 问题关键词在证据中的覆盖率低于 0.12，判定为答非所问并触发改写重试。 3. Agent 所有工具均无命中时直接拒答，不再调用生成模型。 ## 拒答文案 统一返回「未在知识库中找到与问题相关的可靠依据，建议补充更具体的关键词或人工确认」，并保留工具调用轨迹供排查。 ## 效果 误答率由 23% 降至 9%。no_answer_false_positiv",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0060",
+      "query": "关于缺陷的处理方案，同义改写问法召回不到目标文档里怎么说的",
+      "relevant_doc_ids": [
+        "ticket::TKT-1002"
+      ],
+      "reference_answer": "工单编号：TKT-1002 标题：同义改写问法召回不到目标文档 description：文档写的是接口响应延迟，用户问页面卡顿，纯向量检索 Top5 未命中目标文档。 status：已解决 priority：P2 root_cause：单一向量召回对字面无交集的中文表达敏感。 resolution：改造为 BM25 + 向量双路召回，RRF 融合后 Recall@5 提升至 89%。 owner：检索组",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0061",
+      "query": "检索效果差怎么办 的说明是什么",
+      "relevant_doc_ids": [
+        "file::知识库运营FAQ"
+      ],
+      "reference_answer": "# 知识库运营 FAQ ## 如何新增文档 把 PDF、Word、Excel 或 Markdown 放入 data/documents 目录，调用 POST /ingest 重建索引。索引重建是原子替换，查询期间不需要停机。 ## 检索效果差怎么办 先确认问题里是否包含文档中的专有名词或编号；如果是同义改写，检查同义词表是否覆盖该表达。长文档问题可以补上章节标题。必要时把 CANDIDATE_K 从 30 调到 50。 ## 为什么回答是拒答 证据分低于 0.16 或关键词覆盖率低于 0.12 时会触发拒答。可以补充更具体的关键词，或确认文档是否真的收录在知识库中。 ## 工单和代码也",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0062",
+      "query": "关于知识库的处理方案，同义改写问法召回不到目标文档里怎么说的",
+      "relevant_doc_ids": [
+        "ticket::TKT-1002"
+      ],
+      "reference_answer": "工单编号：TKT-1002 标题：同义改写问法召回不到目标文档 description：文档写的是接口响应延迟，用户问页面卡顿，纯向量检索 Top5 未命中目标文档。 status：已解决 priority：P2 root_cause：单一向量召回对字面无交集的中文表达敏感。 resolution：改造为 BM25 + 向量双路召回，RRF 融合后 Recall@5 提升至 89%。 owner：检索组",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0063",
+      "query": "审计记录对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::接口鉴权与权限设计"
+      ],
+      "reference_answer": "# 接口鉴权与权限设计 ## 认证方式 所有写接口（/ingest、/evaluate）需要 Bearer Token；读接口默认开放，但支持按空间做文档级权限过滤。Function Calling 的工具调用继承调用者身份。 ## 角色 admin 可重建索引和运行评测；editor 可上传文档；viewer 只能检索和问答。权限过滤在召回阶段生效，避免越权内容进入重排和答案。 ## 审计 每次问答记录问题、工具调用链、引用文档与耗时；评测报告保留 baseline 对比结果，便于追踪改动影响。",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0064",
+      "query": "问题与不足 的说明是什么",
+      "relevant_doc_ids": [
+        "file::研发效能年度报告_长文档"
+      ],
+      "reference_answer": "# 研发效能年度报告（长文档样例） ## 一、年度概览 本年度研发中心共交付 142 个需求，平均交付周期 6.4 天，较上年缩短 18%。自动化测试覆盖率由 61% 提升至 84%。知识库累计接入 1200 份文档，约 400 万字。 ## 二、检索平台建设 ### 2.1 召回改造 单一向量召回在长文档与同义改写场景漏召明显。全年完成 BM25 与向量双路召回改造，使用 RRF 融合，k 取 60，候选池 30 条。Recall@5 从 71% 提升到 89%。 ### 2.2 重排模型 接入 bge-reranker-base 交叉编码器；CPU 环境下使用多特征重排降级方案。重排",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0065",
+      "query": "请介绍一下扫描版 PDF 解析为空",
+      "relevant_doc_ids": [
+        "ticket::TKT-1006"
+      ],
+      "reference_answer": "工单编号：TKT-1006 标题：扫描版 PDF 解析为空 description：部分老版制度 PDF 是扫描件，pypdf 抽取不到文本层，索引里没有内容。 status：处理中 priority：P3 root_cause：源文件没有文本层。 resolution：评估接入 OCR 前置流程。 owner：平台组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0066",
+      "query": "从知识库里查一下评测体系的具体结论",
+      "relevant_doc_ids": [
+        "file::研发效能年度报告_长文档"
+      ],
+      "reference_answer": "# 研发效能年度报告（长文档样例） ## 一、年度概览 本年度研发中心共交付 142 个需求，平均交付周期 6.4 天，较上年缩短 18%。自动化测试覆盖率由 61% 提升至 84%。知识库累计接入 1200 份文档，约 400 万字。 ## 二、检索平台建设 ### 2.1 召回改造 单一向量召回在长文档与同义改写场景漏召明显。全年完成 BM25 与向量双路召回改造，使用 RRF 融合，k 取 60，候选池 30 条。Recall@5 从 71% 提升到 89%。 ### 2.2 重排模型 接入 bge-reranker-base 交叉编码器；CPU 环境下使用多特征重排降级方案。重排",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0067",
+      "query": "关于评估的处理方案，接口鉴权与权限设计里怎么说的",
+      "relevant_doc_ids": [
+        "file::接口鉴权与权限设计"
+      ],
+      "reference_answer": "# 接口鉴权与权限设计 ## 认证方式 所有写接口（/ingest、/evaluate）需要 Bearer Token；读接口默认开放，但支持按空间做文档级权限过滤。Function Calling 的工具调用继承调用者身份。 ## 角色 admin 可重建索引和运行评测；editor 可上传文档；viewer 只能检索和问答。权限过滤在召回阶段生效，避免越权内容进入重排和答案。 ## 审计 每次问答记录问题、工具调用链、引用文档与耗时；评测报告保留 baseline 对比结果，便于追踪改动影响。",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0068",
+      "query": "标题前缀 的说明是什么",
+      "relevant_doc_ids": [
+        "file::文档解析与切分规范"
+      ],
+      "reference_answer": "# 文档解析与切分规范 ## 支持格式 PDF 使用 pypdf 逐页抽取文本；Word 使用 python-docx 抽取段落与表格；Excel 使用 openpyxl 逐工作表读取，表头与单元格拼成「列=值」形式；Markdown 与纯文本直接读取；工单来自 JSON；代码与 YAML 配置来自代码目录。 ## 切分策略 按标题与段落切分，每个切分块约 420 字符，块间重叠 70 字符。标题作为块的前缀写入文本，解决长文档脱离上下文后难以召回的问题。单文档最多 120 块，避免超大文件拖垮索引。 ## 质量检查 切分块长度建议在 40 到 672 字符之间；过短的碎片需要合并。解析",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0069",
+      "query": "Agent 能力建设对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::研发效能年度报告_长文档"
+      ],
+      "reference_answer": "# 研发效能年度报告（长文档样例） ## 一、年度概览 本年度研发中心共交付 142 个需求，平均交付周期 6.4 天，较上年缩短 18%。自动化测试覆盖率由 61% 提升至 84%。知识库累计接入 1200 份文档，约 400 万字。 ## 二、检索平台建设 ### 2.1 召回改造 单一向量召回在长文档与同义改写场景漏召明显。全年完成 BM25 与向量双路召回改造，使用 RRF 融合，k 取 60，候选池 30 条。Recall@5 从 71% 提升到 89%。 ### 2.2 重排模型 接入 bge-reranker-base 交叉编码器；CPU 环境下使用多特征重排降级方案。重排",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0070",
+      "query": "扫描版 PDF 解析为空对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "ticket::TKT-1006"
+      ],
+      "reference_answer": "工单编号：TKT-1006 标题：扫描版 PDF 解析为空 description：部分老版制度 PDF 是扫描件，pypdf 抽取不到文本层，索引里没有内容。 status：处理中 priority：P3 root_cause：源文件没有文本层。 resolution：评估接入 OCR 前置流程。 owner：平台组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0071",
+      "query": "请介绍一下Excel 文档导入后表格内容丢失",
+      "relevant_doc_ids": [
+        "ticket::TKT-1005"
+      ],
+      "reference_answer": "工单编号：TKT-1005 标题：Excel 文档导入后表格内容丢失 description：导入带公式的 Excel 后，评测表内容为空，检索不到指标数值。 status：处理中 priority：P2 root_cause：openpyxl 读取公式单元格时未使用 data_only 缓存值。 resolution：改用 data_only=true 读取缓存值，待回归验证。 owner：平台组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0072",
+      "query": "LRU 缓存 的说明是什么",
+      "relevant_doc_ids": [
+        "file::缓存与性能优化"
+      ],
+      "reference_answer": "# 缓存与性能优化 ## 延迟分布 单机 QPS 45、P95 延迟 1.8 秒；纯检索 P95 低于 120 毫秒。主要耗时在重排与 Agent 多轮工具调用。 ## 优化手段 - BM25 倒排表与向量矩阵在进程启动时一次性构建，查询期只读。 - 同义词扩展结果使用 LRU 缓存，缓存 10 万条查询。 - 评测中的消融实验可以关闭，避免重复检索放大耗时。 - 稠密向量与交叉编码器按需加载，默认离线模式不依赖 GPU。 ## 容量规划 1200 份文档约 400 万字，切分后约 1.2 万块；内存占用主要来自 TF-IDF 词表与倒排索引，单机 4GB 内存可承载。",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0073",
+      "query": "有没有关于缓存与性能优化的记录",
+      "relevant_doc_ids": [
+        "file::缓存与性能优化"
+      ],
+      "reference_answer": "# 缓存与性能优化 ## 延迟分布 单机 QPS 45、P95 延迟 1.8 秒；纯检索 P95 低于 120 毫秒。主要耗时在重排与 Agent 多轮工具调用。 ## 优化手段 - BM25 倒排表与向量矩阵在进程启动时一次性构建，查询期只读。 - 同义词扩展结果使用 LRU 缓存，缓存 10 万条查询。 - 评测中的消融实验可以关闭，避免重复检索放大耗时。 - 稠密向量与交叉编码器按需加载，默认离线模式不依赖 GPU。 ## 容量规划 1200 份文档约 400 万字，切分后约 1.2 万块；内存占用主要来自 TF-IDF 词表与倒排索引，单机 4GB 内存可承载。",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0074",
+      "query": "帮我梳理一下权限过滤在重排之后才生效的关键要点",
+      "relevant_doc_ids": [
+        "ticket::TKT-1010"
+      ],
+      "reference_answer": "工单编号：TKT-1010 标题：权限过滤在重排之后才生效 description：低权限用户能看到越权文档的引用标题，虽然答案正文未包含敏感信息。 status：处理中 priority：P1 root_cause：过滤条件只作用在生成阶段。 resolution：把权限过滤下沉到召回阶段，改造进行中。 owner：安全组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0075",
+      "query": "关于查全率的处理方案，混合检索架构设计里怎么说的",
+      "relevant_doc_ids": [
+        "file::混合检索架构设计"
+      ],
+      "reference_answer": "# 混合检索架构设计 ## 背景与目标 单一向量召回在长文档和同义改写场景存在漏召：长文档被切块后语义被稀释，用户用「页面卡顿」提问而文档写的是「接口响应延迟」时，稠密向量相似度不足。改造目标是在不增加过多延迟的前提下提升召回率与无答案场景的拒答准确率。 ## 双路召回 - BM25 路：Okapi BM25，k1=1.5，b=0.75，负责精确关键词、编号、错误码、专有名词的命中。 - 向量路：默认使用 TF-IDF 稀疏向量加同义词扩展，可选切换 sentence-transformers 稠密向量（BGE-small-zh）。向量路负责语义近似与同义改写。 - 中文分词采用单字加二元",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0076",
+      "query": "误答率 23% 降至 9% 的说明是什么",
+      "relevant_doc_ids": [
+        "file::无答案拒答策略"
+      ],
+      "reference_answer": "# 无答案拒答策略 ## 为什么要拒答 知识库问答里最危险的不是检索不到，而是检索不到还编造答案。改造前无答案场景误答率 23%，用户会把它当成权威结论。 ## 判定规则 1. 重排后的最高证据分低于阈值 0.16，判定无答案。 2. 问题关键词在证据中的覆盖率低于 0.12，判定为答非所问并触发改写重试。 3. Agent 所有工具均无命中时直接拒答，不再调用生成模型。 ## 拒答文案 统一返回「未在知识库中找到与问题相关的可靠依据，建议补充更具体的关键词或人工确认」，并保留工具调用轨迹供排查。 ## 效果 误答率由 23% 降至 9%。no_answer_false_positiv",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0077",
+      "query": "请介绍一下长文档章节问题召回错误",
+      "relevant_doc_ids": [
+        "ticket::TKT-1008"
+      ],
+      "reference_answer": "工单编号：TKT-1008 标题：长文档章节问题召回错误 description：年度报告中的「评测体系」章节问题召回到了「年度概览」，章节标题没有进入切分块。 status：已解决 priority：P2 root_cause：切分时丢弃了标题上下文。 resolution：切分块文本前缀加入标题路径，长文档 Recall@5 提升明显。 owner：检索组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0078",
+      "query": "请给出不存在的配置参数 quantum_cache_size 的默认值，文档在哪里",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0079",
+      "query": "标题前缀对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::文档解析与切分规范"
+      ],
+      "reference_answer": "# 文档解析与切分规范 ## 支持格式 PDF 使用 pypdf 逐页抽取文本；Word 使用 python-docx 抽取段落与表格；Excel 使用 openpyxl 逐工作表读取，表头与单元格拼成「列=值」形式；Markdown 与纯文本直接读取；工单来自 JSON；代码与 YAML 配置来自代码目录。 ## 切分策略 按标题与段落切分，每个切分块约 420 字符，块间重叠 70 字符。标题作为块的前缀写入文本，解决长文档脱离上下文后难以召回的问题。单文档最多 120 块，避免超大文件拖垮索引。 ## 质量检查 切分块长度建议在 40 到 672 字符之间；过短的碎片需要合并。解析",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0080",
+      "query": "从知识库里查一下拒答阈值 0.16的具体结论",
+      "relevant_doc_ids": [
+        "file::无答案拒答策略"
+      ],
+      "reference_answer": "# 无答案拒答策略 ## 为什么要拒答 知识库问答里最危险的不是检索不到，而是检索不到还编造答案。改造前无答案场景误答率 23%，用户会把它当成权威结论。 ## 判定规则 1. 重排后的最高证据分低于阈值 0.16，判定无答案。 2. 问题关键词在证据中的覆盖率低于 0.12，判定为答非所问并触发改写重试。 3. Agent 所有工具均无命中时直接拒答，不再调用生成模型。 ## 拒答文案 统一返回「未在知识库中找到与问题相关的可靠依据，建议补充更具体的关键词或人工确认」，并保留工具调用轨迹供排查。 ## 效果 误答率由 23% 降至 9%。no_answer_false_positiv",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0081",
+      "query": "接口列表对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::FastAPI_服务部署手册"
+      ],
+      "reference_answer": "# FastAPI 服务部署手册 ## 接口 - GET /health：健康检查与索引状态。 - GET /stats：索引规模、检索路配置、重排器信息。 - POST /ingest：重新解析 data 目录并重建索引。 - POST /search：双路召回 + RRF + 重排，返回带分数的候选块。 - POST /ask：Agentic RAG 问答，返回答案、引用与每一步工具调用。 - POST /evaluate：执行 46 项指标评测并落盘报告。 ## 部署 Dockerfile 基于 python:3.11-slim，requirements.txt 安装依赖，uvico",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0082",
+      "query": "请介绍一下权限过滤在重排之后才生效",
+      "relevant_doc_ids": [
+        "ticket::TKT-1010"
+      ],
+      "reference_answer": "工单编号：TKT-1010 标题：权限过滤在重排之后才生效 description：低权限用户能看到越权文档的引用标题，虽然答案正文未包含敏感信息。 status：处理中 priority：P1 root_cause：过滤条件只作用在生成阶段。 resolution：把权限过滤下沉到召回阶段，改造进行中。 owner：安全组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0083",
+      "query": "无答案问题被编造答案中有哪些值得关注的内容",
+      "relevant_doc_ids": [
+        "ticket::TKT-1003"
+      ],
+      "reference_answer": "工单编号：TKT-1003 标题：无答案问题被编造答案 description：用户询问不存在的配置项，系统返回了一段看似合理但实际错误的说明，误答率统计为 23%。 status：已解决 priority：P1 root_cause：生成模块没有证据分数阈值与拒答分支。 resolution：引入 0.16 证据分阈值与关键词覆盖率自检，误答率降至 9%。 owner：算法组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0084",
+      "query": "有没有关于无答案拒答策略的记录",
+      "relevant_doc_ids": [
+        "file::无答案拒答策略"
+      ],
+      "reference_answer": "# 无答案拒答策略 ## 为什么要拒答 知识库问答里最危险的不是检索不到，而是检索不到还编造答案。改造前无答案场景误答率 23%，用户会把它当成权威结论。 ## 判定规则 1. 重排后的最高证据分低于阈值 0.16，判定无答案。 2. 问题关键词在证据中的覆盖率低于 0.12，判定为答非所问并触发改写重试。 3. Agent 所有工具均无命中时直接拒答，不再调用生成模型。 ## 拒答文案 统一返回「未在知识库中找到与问题相关的可靠依据，建议补充更具体的关键词或人工确认」，并保留工具调用轨迹供排查。 ## 效果 误答率由 23% 降至 9%。no_answer_false_positiv",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0085",
+      "query": "配置项 的说明是什么",
+      "relevant_doc_ids": [
+        "file::FastAPI_服务部署手册"
+      ],
+      "reference_answer": "# FastAPI 服务部署手册 ## 接口 - GET /health：健康检查与索引状态。 - GET /stats：索引规模、检索路配置、重排器信息。 - POST /ingest：重新解析 data 目录并重建索引。 - POST /search：双路召回 + RRF + 重排，返回带分数的候选块。 - POST /ask：Agentic RAG 问答，返回答案、引用与每一步工具调用。 - POST /evaluate：执行 46 项指标评测并落盘报告。 ## 部署 Dockerfile 基于 python:3.11-slim，requirements.txt 安装依赖，uvico",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0086",
+      "query": "Excel 文档导入后表格内容丢失 的说明是什么",
+      "relevant_doc_ids": [
+        "ticket::TKT-1005"
+      ],
+      "reference_answer": "工单编号：TKT-1005 标题：Excel 文档导入后表格内容丢失 description：导入带公式的 Excel 后，评测表内容为空，检索不到指标数值。 status：处理中 priority：P2 root_cause：openpyxl 读取公式单元格时未使用 data_only 缓存值。 resolution：改用 data_only=true 读取缓存值，待回归验证。 owner：平台组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0087",
+      "query": "从知识库里查一下接口列表的具体结论",
+      "relevant_doc_ids": [
+        "file::FastAPI_服务部署手册"
+      ],
+      "reference_answer": "# FastAPI 服务部署手册 ## 接口 - GET /health：健康检查与索引状态。 - GET /stats：索引规模、检索路配置、重排器信息。 - POST /ingest：重新解析 data 目录并重建索引。 - POST /search：双路召回 + RRF + 重排，返回带分数的候选块。 - POST /ask：Agentic RAG 问答，返回答案、引用与每一步工具调用。 - POST /evaluate：执行 46 项指标评测并落盘报告。 ## 部署 Dockerfile 基于 python:3.11-slim，requirements.txt 安装依赖，uvico",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0088",
+      "query": "多轮检索对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::Agentic_RAG_多跳问答方案"
+      ],
+      "reference_answer": "# Agentic RAG 多跳问答方案 ## 问题 传统单次检索对「A 系统的超时问题在哪个工单里处理过，对应文档给出的解决方案是什么」这类多跳问题无能为力：一次检索只能命中一个事实源，且答案需要跨代码库、工单、文档三类数据源拼接。 ## 流程 1. 问题拆解：把并列或追问式问题拆成最小独立子问题，单跳问题保持一步。 2. 多轮检索：每个子问题通过 Function Calling 选择工具。工具共三个：search_documents（研发文档）、search_tickets（历史工单与缺陷）、search_codebase（代码与配置）。 3. 结果自检：检查证据分数与关键词覆盖率；",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0089",
+      "query": "从知识库里查一下关键词覆盖率的具体结论",
+      "relevant_doc_ids": [
+        "file::无答案拒答策略"
+      ],
+      "reference_answer": "# 无答案拒答策略 ## 为什么要拒答 知识库问答里最危险的不是检索不到，而是检索不到还编造答案。改造前无答案场景误答率 23%，用户会把它当成权威结论。 ## 判定规则 1. 重排后的最高证据分低于阈值 0.16，判定无答案。 2. 问题关键词在证据中的覆盖率低于 0.12，判定为答非所问并触发改写重试。 3. Agent 所有工具均无命中时直接拒答，不再调用生成模型。 ## 拒答文案 统一返回「未在知识库中找到与问题相关的可靠依据，建议补充更具体的关键词或人工确认」，并保留工具调用轨迹供排查。 ## 效果 误答率由 23% 降至 9%。no_answer_false_positiv",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0090",
+      "query": "请介绍一下多跳问题只回答了一半",
+      "relevant_doc_ids": [
+        "ticket::TKT-1004"
+      ],
+      "reference_answer": "工单编号：TKT-1004 标题：多跳问题只回答了一半 description：问题同时涉及工单处理结论和文档解决方案，单次检索只命中工单，答案缺少文档侧依据。 status：已解决 priority：P2 root_cause：单次检索无法跨数据源拼接事实。 resolution：上线 Agentic RAG，问题拆解后分别调用工单与文档工具，正确率提升至 82%。 owner：Agent 组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0091",
+      "query": "从知识库里查一下检索效果差怎么办的具体结论",
+      "relevant_doc_ids": [
+        "file::知识库运营FAQ"
+      ],
+      "reference_answer": "# 知识库运营 FAQ ## 如何新增文档 把 PDF、Word、Excel 或 Markdown 放入 data/documents 目录，调用 POST /ingest 重建索引。索引重建是原子替换，查询期间不需要停机。 ## 检索效果差怎么办 先确认问题里是否包含文档中的专有名词或编号；如果是同义改写，检查同义词表是否覆盖该表达。长文档问题可以补上章节标题。必要时把 CANDIDATE_K 从 30 调到 50。 ## 为什么回答是拒答 证据分低于 0.16 或关键词覆盖率低于 0.12 时会触发拒答。可以补充更具体的关键词，或确认文档是否真的收录在知识库中。 ## 工单和代码也",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0092",
+      "query": "关于知识库的处理方案，文档解析与切分规范里怎么说的",
+      "relevant_doc_ids": [
+        "file::文档解析与切分规范"
+      ],
+      "reference_answer": "# 文档解析与切分规范 ## 支持格式 PDF 使用 pypdf 逐页抽取文本；Word 使用 python-docx 抽取段落与表格；Excel 使用 openpyxl 逐工作表读取，表头与单元格拼成「列=值」形式；Markdown 与纯文本直接读取；工单来自 JSON；代码与 YAML 配置来自代码目录。 ## 切分策略 按标题与段落切分，每个切分块约 420 字符，块间重叠 70 字符。标题作为块的前缀写入文本，解决长文档脱离上下文后难以召回的问题。单文档最多 120 块，避免超大文件拖垮索引。 ## 质量检查 切分块长度建议在 40 到 672 字符之间；过短的碎片需要合并。解析",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0093",
+      "query": "QPS 45 的说明是什么",
+      "relevant_doc_ids": [
+        "file::FastAPI_服务部署手册"
+      ],
+      "reference_answer": "# FastAPI 服务部署手册 ## 接口 - GET /health：健康检查与索引状态。 - GET /stats：索引规模、检索路配置、重排器信息。 - POST /ingest：重新解析 data 目录并重建索引。 - POST /search：双路召回 + RRF + 重排，返回带分数的候选块。 - POST /ask：Agentic RAG 问答，返回答案、引用与每一步工具调用。 - POST /evaluate：执行 46 项指标评测并落盘报告。 ## 部署 Dockerfile 基于 python:3.11-slim，requirements.txt 安装依赖，uvico",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0094",
+      "query": "关于排序的处理方案，接口鉴权与权限设计里怎么说的",
+      "relevant_doc_ids": [
+        "file::接口鉴权与权限设计"
+      ],
+      "reference_answer": "# 接口鉴权与权限设计 ## 认证方式 所有写接口（/ingest、/evaluate）需要 Bearer Token；读接口默认开放，但支持按空间做文档级权限过滤。Function Calling 的工具调用继承调用者身份。 ## 角色 admin 可重建索引和运行评测；editor 可上传文档；viewer 只能检索和问答。权限过滤在召回阶段生效，避免越权内容进入重排和答案。 ## 审计 每次问答记录问题、工具调用链、引用文档与耗时；评测报告保留 baseline 对比结果，便于追踪改动影响。",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0095",
+      "query": "多跳问题只回答了一半对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "ticket::TKT-1004"
+      ],
+      "reference_answer": "工单编号：TKT-1004 标题：多跳问题只回答了一半 description：问题同时涉及工单处理结论和文档解决方案，单次检索只命中工单，答案缺少文档侧依据。 status：已解决 priority：P2 root_cause：单次检索无法跨数据源拼接事实。 resolution：上线 Agentic RAG，问题拆解后分别调用工单与文档工具，正确率提升至 82%。 owner：Agent 组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0096",
+      "query": "年度报告里的Agent 能力建设部分讲了什么",
+      "relevant_doc_ids": [
+        "file::研发效能年度报告_长文档"
+      ],
+      "reference_answer": "# 研发效能年度报告（长文档样例） ## 一、年度概览 本年度研发中心共交付 142 个需求，平均交付周期 6.4 天，较上年缩短 18%。自动化测试覆盖率由 61% 提升至 84%。知识库累计接入 1200 份文档，约 400 万字。 ## 二、检索平台建设 ### 2.1 召回改造 单一向量召回在长文档与同义改写场景漏召明显。全年完成 BM25 与向量双路召回改造，使用 RRF 融合，k 取 60，候选池 30 条。Recall@5 从 71% 提升到 89%。 ### 2.2 重排模型 接入 bge-reranker-base 交叉编码器；CPU 环境下使用多特征重排降级方案。重排单独贡献约 6 个百分点的 Recall@5 提升。 ### 2.3 无答案治理 无答案场景误答率由 23% 降到 9%，通过证据分数阈值与关键词覆盖率双重判定实现。 ## 三、Agent 能力建",
+      "category": "long_doc",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0097",
+      "query": "关于缺陷的处理方案，知识库运营FAQ里怎么说的",
+      "relevant_doc_ids": [
+        "file::知识库运营FAQ"
+      ],
+      "reference_answer": "# 知识库运营 FAQ ## 如何新增文档 把 PDF、Word、Excel 或 Markdown 放入 data/documents 目录，调用 POST /ingest 重建索引。索引重建是原子替换，查询期间不需要停机。 ## 检索效果差怎么办 先确认问题里是否包含文档中的专有名词或编号；如果是同义改写，检查同义词表是否覆盖该表达。长文档问题可以补上章节标题。必要时把 CANDIDATE_K 从 30 调到 50。 ## 为什么回答是拒答 证据分低于 0.16 或关键词覆盖率低于 0.12 时会触发拒答。可以补充更具体的关键词，或确认文档是否真的收录在知识库中。 ## 工单和代码也",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0098",
+      "query": "Docker 部署后健康检查失败 的说明是什么",
+      "relevant_doc_ids": [
+        "ticket::TKT-1007"
+      ],
+      "reference_answer": "工单编号：TKT-1007 标题：Docker 部署后健康检查失败 description：容器启动后 /health 返回 503，索引目录未挂载导致检索器为空。 status：已解决 priority：P1 root_cause：compose 文件缺少 data 目录 volume。 resolution：挂载 ./data:/app/data，启动时自动重建索引。 owner：运维组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0099",
+      "query": "关于搜索的处理方案，接口鉴权与权限设计里怎么说的",
+      "relevant_doc_ids": [
+        "file::接口鉴权与权限设计"
+      ],
+      "reference_answer": "# 接口鉴权与权限设计 ## 认证方式 所有写接口（/ingest、/evaluate）需要 Bearer Token；读接口默认开放，但支持按空间做文档级权限过滤。Function Calling 的工具调用继承调用者身份。 ## 角色 admin 可重建索引和运行评测；editor 可上传文档；viewer 只能检索和问答。权限过滤在召回阶段生效，避免越权内容进入重排和答案。 ## 审计 每次问答记录问题、工具调用链、引用文档与耗时；评测报告保留 baseline 对比结果，便于追踪改动影响。",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0100",
+      "query": "请介绍一下RAGAS 回归未拦住指标退化",
+      "relevant_doc_ids": [
+        "ticket::TKT-1009"
+      ],
+      "reference_answer": "工单编号：TKT-1009 标题：RAGAS 回归未拦住指标退化 description：一次改动后 recall@5 下降 4 个点，但人工评审到第三轮才发现。 status：已解决 priority：P2 root_cause：缺少 baseline 自动对比。 resolution：评测流水线支持传入 baseline 报告，自动计算 regression_pass_rate。 owner：评测组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0101",
+      "query": "关于接口响应延迟的处理方案，检索页面卡顿，接口响应延迟超过 3 秒里怎么说的",
+      "relevant_doc_ids": [
+        "ticket::TKT-1001"
+      ],
+      "reference_answer": "工单编号：TKT-1001 标题：检索页面卡顿，接口响应延迟超过 3 秒 description：用户在知识库首页搜索时页面卡顿，/search 接口 P95 响应延迟从 300ms 升到 3.2s，复现于长文档批量导入后的第二天。 status：已解决 priority：P1 root_cause：向量召回候选池过大且未做重排，单次查询返回 200 条候选项。 resolution：把 CANDIDATE_K 收敛到 30 并接入重排模型，延迟回落到 1.8s。 owner：检索组",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0102",
+      "query": "无答案误答率对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::混合检索架构设计"
+      ],
+      "reference_answer": "# 混合检索架构设计 ## 背景与目标 单一向量召回在长文档和同义改写场景存在漏召：长文档被切块后语义被稀释，用户用「页面卡顿」提问而文档写的是「接口响应延迟」时，稠密向量相似度不足。改造目标是在不增加过多延迟的前提下提升召回率与无答案场景的拒答准确率。 ## 双路召回 - BM25 路：Okapi BM25，k1=1.5，b=0.75，负责精确关键词、编号、错误码、专有名词的命中。 - 向量路：默认使用 TF-IDF 稀疏向量加同义词扩展，可选切换 sentence-transformers 稠密向量（BGE-small-zh）。向量路负责语义近似与同义改写。 - 中文分词采用单字加二元",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0103",
+      "query": "Recall@5 提升 的说明是什么",
+      "relevant_doc_ids": [
+        "file::混合检索架构设计"
+      ],
+      "reference_answer": "# 混合检索架构设计 ## 背景与目标 单一向量召回在长文档和同义改写场景存在漏召：长文档被切块后语义被稀释，用户用「页面卡顿」提问而文档写的是「接口响应延迟」时，稠密向量相似度不足。改造目标是在不增加过多延迟的前提下提升召回率与无答案场景的拒答准确率。 ## 双路召回 - BM25 路：Okapi BM25，k1=1.5，b=0.75，负责精确关键词、编号、错误码、专有名词的命中。 - 向量路：默认使用 TF-IDF 稀疏向量加同义词扩展，可选切换 sentence-transformers 稠密向量（BGE-small-zh）。向量路负责语义近似与同义改写。 - 中文分词采用单字加二元",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0104",
+      "query": "帮我梳理一下接口鉴权与权限设计的关键要点",
+      "relevant_doc_ids": [
+        "file::接口鉴权与权限设计"
+      ],
+      "reference_answer": "# 接口鉴权与权限设计 ## 认证方式 所有写接口（/ingest、/evaluate）需要 Bearer Token；读接口默认开放，但支持按空间做文档级权限过滤。Function Calling 的工具调用继承调用者身份。 ## 角色 admin 可重建索引和运行评测；editor 可上传文档；viewer 只能检索和问答。权限过滤在召回阶段生效，避免越权内容进入重排和答案。 ## 审计 每次问答记录问题、工具调用链、引用文档与耗时；评测报告保留 baseline 对比结果，便于追踪改动影响。",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0105",
+      "query": "从知识库里查一下审计记录的具体结论",
+      "relevant_doc_ids": [
+        "file::接口鉴权与权限设计"
+      ],
+      "reference_answer": "# 接口鉴权与权限设计 ## 认证方式 所有写接口（/ingest、/evaluate）需要 Bearer Token；读接口默认开放，但支持按空间做文档级权限过滤。Function Calling 的工具调用继承调用者身份。 ## 角色 admin 可重建索引和运行评测；editor 可上传文档；viewer 只能检索和问答。权限过滤在召回阶段生效，避免越权内容进入重排和答案。 ## 审计 每次问答记录问题、工具调用链、引用文档与耗时；评测报告保留 baseline 对比结果，便于追踪改动影响。",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0106",
+      "query": "无答案拒答策略中有哪些值得关注的内容",
+      "relevant_doc_ids": [
+        "file::无答案拒答策略"
+      ],
+      "reference_answer": "# 无答案拒答策略 ## 为什么要拒答 知识库问答里最危险的不是检索不到，而是检索不到还编造答案。改造前无答案场景误答率 23%，用户会把它当成权威结论。 ## 判定规则 1. 重排后的最高证据分低于阈值 0.16，判定无答案。 2. 问题关键词在证据中的覆盖率低于 0.12，判定为答非所问并触发改写重试。 3. Agent 所有工具均无命中时直接拒答，不再调用生成模型。 ## 拒答文案 统一返回「未在知识库中找到与问题相关的可靠依据，建议补充更具体的关键词或人工确认」，并保留工具调用轨迹供排查。 ## 效果 误答率由 23% 降至 9%。no_answer_false_positiv",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0107",
+      "query": "从知识库里查一下角色权限的具体结论",
+      "relevant_doc_ids": [
+        "file::接口鉴权与权限设计"
+      ],
+      "reference_answer": "# 接口鉴权与权限设计 ## 认证方式 所有写接口（/ingest、/evaluate）需要 Bearer Token；读接口默认开放，但支持按空间做文档级权限过滤。Function Calling 的工具调用继承调用者身份。 ## 角色 admin 可重建索引和运行评测；editor 可上传文档；viewer 只能检索和问答。权限过滤在召回阶段生效，避免越权内容进入重排和答案。 ## 审计 每次问答记录问题、工具调用链、引用文档与耗时；评测报告保留 baseline 对比结果，便于追踪改动影响。",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0108",
+      "query": "帮我梳理一下无答案问题被编造答案的关键要点",
+      "relevant_doc_ids": [
+        "ticket::TKT-1003"
+      ],
+      "reference_answer": "工单编号：TKT-1003 标题：无答案问题被编造答案 description：用户询问不存在的配置项，系统返回了一段看似合理但实际错误的说明，误答率统计为 23%。 status：已解决 priority：P1 root_cause：生成模块没有证据分数阈值与拒答分支。 resolution：引入 0.16 证据分阈值与关键词覆盖率自检，误答率降至 9%。 owner：算法组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0109",
+      "query": "同义改写问法召回不到目标文档的处理结论是什么",
+      "relevant_doc_ids": [
+        "ticket::TKT-1002"
+      ],
+      "reference_answer": "工单编号：TKT-1002 标题：同义改写问法召回不到目标文档 description：文档写的是接口响应延迟，用户问页面卡顿，纯向量检索 Top5 未命中目标文档。 status：已解决 priority：P2 root_cause：单一向量召回对字面无交集的中文表达敏感。 resolution：改造为 BM25 + 向量双路召回，RRF 融合后 Recall@5 提升至 89%。 owner：检索组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0110",
+      "query": "关于接口响应延迟的处理方案，同义改写问法召回不到目标文档里怎么说的",
+      "relevant_doc_ids": [
+        "ticket::TKT-1002"
+      ],
+      "reference_answer": "工单编号：TKT-1002 标题：同义改写问法召回不到目标文档 description：文档写的是接口响应延迟，用户问页面卡顿，纯向量检索 Top5 未命中目标文档。 status：已解决 priority：P2 root_cause：单一向量召回对字面无交集的中文表达敏感。 resolution：改造为 BM25 + 向量双路召回，RRF 融合后 Recall@5 提升至 89%。 owner：检索组",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0111",
+      "query": "关于评估的处理方案，RAGAS_评测指标说明里怎么说的",
+      "relevant_doc_ids": [
+        "file::RAGAS_评测指标说明"
+      ],
+      "reference_answer": "# RAGAS 评测指标说明 ## 自动化流水线 每次代码或索引改动自动执行 46 项指标，覆盖检索、RAGAS 生成质量、Agent 行为、鲁棒性、工程性能与消融对比六大类。人工验证耗时由 3 小时压缩至 8 分钟，支撑 9 轮迭代。 ## 核心指标 - 检索类：Recall@1/3/5/10、Precision@5/10、MRR@10、MAP@10、NDCG@5/10、HitRate、上下文多样性。 - RAGAS 类：faithfulness（忠实度）、answer_relevancy（答案相关性）、context_precision（上下文精确率）、context_recall（上",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0112",
+      "query": "关于上线的处理方案，FastAPI_服务部署手册里怎么说的",
+      "relevant_doc_ids": [
+        "file::FastAPI_服务部署手册"
+      ],
+      "reference_answer": "# FastAPI 服务部署手册 ## 接口 - GET /health：健康检查与索引状态。 - GET /stats：索引规模、检索路配置、重排器信息。 - POST /ingest：重新解析 data 目录并重建索引。 - POST /search：双路召回 + RRF + 重排，返回带分数的候选块。 - POST /ask：Agentic RAG 问答，返回答案、引用与每一步工具调用。 - POST /evaluate：执行 46 项指标评测并落盘报告。 ## 部署 Dockerfile 基于 python:3.11-slim，requirements.txt 安装依赖，uvico",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0113",
+      "query": "缓存与性能优化中有哪些值得关注的内容",
+      "relevant_doc_ids": [
+        "file::缓存与性能优化"
+      ],
+      "reference_answer": "# 缓存与性能优化 ## 延迟分布 单机 QPS 45、P95 延迟 1.8 秒；纯检索 P95 低于 120 毫秒。主要耗时在重排与 Agent 多轮工具调用。 ## 优化手段 - BM25 倒排表与向量矩阵在进程启动时一次性构建，查询期只读。 - 同义词扩展结果使用 LRU 缓存，缓存 10 万条查询。 - 评测中的消融实验可以关闭，避免重复检索放大耗时。 - 稠密向量与交叉编码器按需加载，默认离线模式不依赖 GPU。 ## 容量规划 1200 份文档约 400 万字，切分后约 1.2 万块；内存占用主要来自 TF-IDF 词表与倒排索引，单机 4GB 内存可承载。",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0114",
+      "query": "从知识库里查一下稠密向量按需加载的具体结论",
+      "relevant_doc_ids": [
+        "file::缓存与性能优化"
+      ],
+      "reference_answer": "# 缓存与性能优化 ## 延迟分布 单机 QPS 45、P95 延迟 1.8 秒；纯检索 P95 低于 120 毫秒。主要耗时在重排与 Agent 多轮工具调用。 ## 优化手段 - BM25 倒排表与向量矩阵在进程启动时一次性构建，查询期只读。 - 同义词扩展结果使用 LRU 缓存，缓存 10 万条查询。 - 评测中的消融实验可以关闭，避免重复检索放大耗时。 - 稠密向量与交叉编码器按需加载，默认离线模式不依赖 GPU。 ## 容量规划 1200 份文档约 400 万字，切分后约 1.2 万块；内存占用主要来自 TF-IDF 词表与倒排索引，单机 4GB 内存可承载。",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0115",
+      "query": "帮我梳理一下扫描版 PDF 解析为空的关键要点",
+      "relevant_doc_ids": [
+        "ticket::TKT-1006"
+      ],
+      "reference_answer": "工单编号：TKT-1006 标题：扫描版 PDF 解析为空 description：部分老版制度 PDF 是扫描件，pypdf 抽取不到文本层，索引里没有内容。 status：处理中 priority：P3 root_cause：源文件没有文本层。 resolution：评估接入 OCR 前置流程。 owner：平台组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0116",
+      "query": "从知识库里查一下Excel 文档导入后表格内容丢失的具体结论",
+      "relevant_doc_ids": [
+        "ticket::TKT-1005"
+      ],
+      "reference_answer": "工单编号：TKT-1005 标题：Excel 文档导入后表格内容丢失 description：导入带公式的 Excel 后，评测表内容为空，检索不到指标数值。 status：处理中 priority：P2 root_cause：openpyxl 读取公式单元格时未使用 data_only 缓存值。 resolution：改用 data_only=true 读取缓存值，待回归验证。 owner：平台组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0117",
+      "query": "关于搜索的处理方案，无答案拒答策略里怎么说的",
+      "relevant_doc_ids": [
+        "file::无答案拒答策略"
+      ],
+      "reference_answer": "# 无答案拒答策略 ## 为什么要拒答 知识库问答里最危险的不是检索不到，而是检索不到还编造答案。改造前无答案场景误答率 23%，用户会把它当成权威结论。 ## 判定规则 1. 重排后的最高证据分低于阈值 0.16，判定无答案。 2. 问题关键词在证据中的覆盖率低于 0.12，判定为答非所问并触发改写重试。 3. Agent 所有工具均无命中时直接拒答，不再调用生成模型。 ## 拒答文案 统一返回「未在知识库中找到与问题相关的可靠依据，建议补充更具体的关键词或人工确认」，并保留工具调用轨迹供排查。 ## 效果 误答率由 23% 降至 9%。no_answer_false_positiv",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0118",
+      "query": "知识库运营FAQ中有哪些值得关注的内容",
+      "relevant_doc_ids": [
+        "file::知识库运营FAQ"
+      ],
+      "reference_answer": "# 知识库运营 FAQ ## 如何新增文档 把 PDF、Word、Excel 或 Markdown 放入 data/documents 目录，调用 POST /ingest 重建索引。索引重建是原子替换，查询期间不需要停机。 ## 检索效果差怎么办 先确认问题里是否包含文档中的专有名词或编号；如果是同义改写，检查同义词表是否覆盖该表达。长文档问题可以补上章节标题。必要时把 CANDIDATE_K 从 30 调到 50。 ## 为什么回答是拒答 证据分低于 0.16 或关键词覆盖率低于 0.12 时会触发拒答。可以补充更具体的关键词，或确认文档是否真的收录在知识库中。 ## 工单和代码也",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0119",
+      "query": "混合检索架构设计中有哪些值得关注的内容",
+      "relevant_doc_ids": [
+        "file::混合检索架构设计"
+      ],
+      "reference_answer": "# 混合检索架构设计 ## 背景与目标 单一向量召回在长文档和同义改写场景存在漏召：长文档被切块后语义被稀释，用户用「页面卡顿」提问而文档写的是「接口响应延迟」时，稠密向量相似度不足。改造目标是在不增加过多延迟的前提下提升召回率与无答案场景的拒答准确率。 ## 双路召回 - BM25 路：Okapi BM25，k1=1.5，b=0.75，负责精确关键词、编号、错误码、专有名词的命中。 - 向量路：默认使用 TF-IDF 稀疏向量加同义词扩展，可选切换 sentence-transformers 稠密向量（BGE-small-zh）。向量路负责语义近似与同义改写。 - 中文分词采用单字加二元",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0120",
+      "query": "配置项对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::FastAPI_服务部署手册"
+      ],
+      "reference_answer": "# FastAPI 服务部署手册 ## 接口 - GET /health：健康检查与索引状态。 - GET /stats：索引规模、检索路配置、重排器信息。 - POST /ingest：重新解析 data 目录并重建索引。 - POST /search：双路召回 + RRF + 重排，返回带分数的候选块。 - POST /ask：Agentic RAG 问答，返回答案、引用与每一步工具调用。 - POST /evaluate：执行 46 项指标评测并落盘报告。 ## 部署 Dockerfile 基于 python:3.11-slim，requirements.txt 安装依赖，uvico",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0121",
+      "query": "多跳问题只回答了一半的处理结论是什么",
+      "relevant_doc_ids": [
+        "ticket::TKT-1004"
+      ],
+      "reference_answer": "工单编号：TKT-1004 标题：多跳问题只回答了一半 description：问题同时涉及工单处理结论和文档解决方案，单次检索只命中工单，答案缺少文档侧依据。 status：已解决 priority：P2 root_cause：单次检索无法跨数据源拼接事实。 resolution：上线 Agentic RAG，问题拆解后分别调用工单与文档工具，正确率提升至 82%。 owner：Agent 组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0122",
+      "query": "从知识库里查一下多轮检索的具体结论",
+      "relevant_doc_ids": [
+        "file::Agentic_RAG_多跳问答方案"
+      ],
+      "reference_answer": "# Agentic RAG 多跳问答方案 ## 问题 传统单次检索对「A 系统的超时问题在哪个工单里处理过，对应文档给出的解决方案是什么」这类多跳问题无能为力：一次检索只能命中一个事实源，且答案需要跨代码库、工单、文档三类数据源拼接。 ## 流程 1. 问题拆解：把并列或追问式问题拆成最小独立子问题，单跳问题保持一步。 2. 多轮检索：每个子问题通过 Function Calling 选择工具。工具共三个：search_documents（研发文档）、search_tickets（历史工单与缺陷）、search_codebase（代码与配置）。 3. 结果自检：检查证据分数与关键词覆盖率；",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0123",
+      "query": "P95 延迟 的说明是什么",
+      "relevant_doc_ids": [
+        "file::FastAPI_服务部署手册"
+      ],
+      "reference_answer": "# FastAPI 服务部署手册 ## 接口 - GET /health：健康检查与索引状态。 - GET /stats：索引规模、检索路配置、重排器信息。 - POST /ingest：重新解析 data 目录并重建索引。 - POST /search：双路召回 + RRF + 重排，返回带分数的候选块。 - POST /ask：Agentic RAG 问答，返回答案、引用与每一步工具调用。 - POST /evaluate：执行 46 项指标评测并落盘报告。 ## 部署 Dockerfile 基于 python:3.11-slim，requirements.txt 安装依赖，uvico",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0124",
+      "query": "帮我梳理一下retrieval_service的关键要点",
+      "relevant_doc_ids": [
+        "code::retrieval_service.py"
+      ],
+      "reference_answer": "\"\"\"检索服务示意代码：双路召回 + RRF 融合 + 重排。\"\"\" from dataclasses import dataclass @dataclass class RetrievalConfig: bm25_k1: float = 1.5 bm25_b: float = 0.75 rrf_k: int = 60 candidate_k: int = 30 top_k: int = 5 use_cross_encoder: bool = False def rrf_fuse(rank_lists: list[list[str]],",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0125",
+      "query": "文档解析与切分规范的结论是什么，以及无答案拒答策略有哪些关键点",
+      "relevant_doc_ids": [
+        "file::文档解析与切分规范",
+        "file::无答案拒答策略"
+      ],
+      "reference_answer": "# 文档解析与切分规范 ## 支持格式 PDF 使用 pypdf 逐页抽取文本；Word 使用 python-docx 抽取段落与表格；Excel 使用 openpyxl 逐工作表读取，表头与单元格拼成「列=值」形式；Markdown 与纯文本直接读取；工单来自 JSON；代码与 YAML 配置来自代码目录。 ## 切分策略 按标题与段落切分，每个切分块 # 无答案拒答策略 ## 为什么要拒答 知识库问答里最危险的不是检索不到，而是检索不到还编造答案。改造前无答案场景误答率 23%，用户会把它当成权威结论。 ## 判定规则 1. 重排后的最高证据分低于阈值 0.16，判定无答案。 2. 问题关键词在证据中的覆盖率低于 0.12，判定为答非所问并触发改写重试。 3. Agent 所有工具均无命中时直接拒答，",
+      "category": "multi_hop",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0126",
+      "query": "RAGAS_评测指标说明中有哪些值得关注的内容",
+      "relevant_doc_ids": [
+        "file::RAGAS_评测指标说明"
+      ],
+      "reference_answer": "# RAGAS 评测指标说明 ## 自动化流水线 每次代码或索引改动自动执行 46 项指标，覆盖检索、RAGAS 生成质量、Agent 行为、鲁棒性、工程性能与消融对比六大类。人工验证耗时由 3 小时压缩至 8 分钟，支撑 9 轮迭代。 ## 核心指标 - 检索类：Recall@1/3/5/10、Precision@5/10、MRR@10、MAP@10、NDCG@5/10、HitRate、上下文多样性。 - RAGAS 类：faithfulness（忠实度）、answer_relevancy（答案相关性）、context_precision（上下文精确率）、context_recall（上",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0127",
+      "query": "关于缺陷的处理方案，权限过滤在重排之后才生效里怎么说的",
+      "relevant_doc_ids": [
+        "ticket::TKT-1010"
+      ],
+      "reference_answer": "工单编号：TKT-1010 标题：权限过滤在重排之后才生效 description：低权限用户能看到越权文档的引用标题，虽然答案正文未包含敏感信息。 status：处理中 priority：P1 root_cause：过滤条件只作用在生成阶段。 resolution：把权限过滤下沉到召回阶段，改造进行中。 owner：安全组",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0128",
+      "query": "关于搜索的处理方案，检索页面卡顿，接口响应延迟超过 3 秒里怎么说的",
+      "relevant_doc_ids": [
+        "ticket::TKT-1001"
+      ],
+      "reference_answer": "工单编号：TKT-1001 标题：检索页面卡顿，接口响应延迟超过 3 秒 description：用户在知识库首页搜索时页面卡顿，/search 接口 P95 响应延迟从 300ms 升到 3.2s，复现于长文档批量导入后的第二天。 status：已解决 priority：P1 root_cause：向量召回候选池过大且未做重排，单次查询返回 200 条候选项。 resolution：把 CANDIDATE_K 收敛到 30 并接入重排模型，延迟回落到 1.8s。 owner：检索组",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0129",
+      "query": "retrieval_service对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "code::retrieval_service.py"
+      ],
+      "reference_answer": "\"\"\"检索服务示意代码：双路召回 + RRF 融合 + 重排。\"\"\" from dataclasses import dataclass @dataclass class RetrievalConfig: bm25_k1: float = 1.5 bm25_b: float = 0.75 rrf_k: int = 60 candidate_k: int = 30 top_k: int = 5 use_cross_encoder: bool = False def rrf_fuse(rank_lists: list[list[str]],",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0130",
+      "query": "文档解析与切分规范中有哪些值得关注的内容",
+      "relevant_doc_ids": [
+        "file::文档解析与切分规范"
+      ],
+      "reference_answer": "# 文档解析与切分规范 ## 支持格式 PDF 使用 pypdf 逐页抽取文本；Word 使用 python-docx 抽取段落与表格；Excel 使用 openpyxl 逐工作表读取，表头与单元格拼成「列=值」形式；Markdown 与纯文本直接读取；工单来自 JSON；代码与 YAML 配置来自代码目录。 ## 切分策略 按标题与段落切分，每个切分块约 420 字符，块间重叠 70 字符。标题作为块的前缀写入文本，解决长文档脱离上下文后难以召回的问题。单文档最多 120 块，避免超大文件拖垮索引。 ## 质量检查 切分块长度建议在 40 到 672 字符之间；过短的碎片需要合并。解析",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0131",
+      "query": "历史上关于已解决的工单有哪些",
+      "relevant_doc_ids": [
+        "ticket::TKT-1001"
+      ],
+      "reference_answer": "工单编号：TKT-1001 标题：检索页面卡顿，接口响应延迟超过 3 秒 description：用户在知识库首页搜索时页面卡顿，/search 接口 P95 响应延迟从 300ms 升到 3.2s，复现于长文档批量导入后的第二天。 status：已解决 priority：P1 root_cause：向量召回候选池过大且未做重排，单次查询返回 200 条候选项。 resolution：把 CANDIDATE_K 收敛到 30 并接入重排模型，延迟回落到 1.8s。 owner：检索组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0132",
+      "query": "检索页面卡顿，接口响应延迟超过 3 秒中有哪些值得关注的内容",
+      "relevant_doc_ids": [
+        "ticket::TKT-1001"
+      ],
+      "reference_answer": "工单编号：TKT-1001 标题：检索页面卡顿，接口响应延迟超过 3 秒 description：用户在知识库首页搜索时页面卡顿，/search 接口 P95 响应延迟从 300ms 升到 3.2s，复现于长文档批量导入后的第二天。 status：已解决 priority：P1 root_cause：向量召回候选池过大且未做重排，单次查询返回 200 条候选项。 resolution：把 CANDIDATE_K 收敛到 30 并接入重排模型，延迟回落到 1.8s。 owner：检索组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0133",
+      "query": "内部区块链钱包的私钥轮换规范在哪里，谁负责维护",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0134",
+      "query": "内部区块链钱包的私钥轮换规范在哪里，文档在哪里",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0135",
+      "query": "请解释外星语言机器翻译模块的评测指标，有没有历史工单",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0136",
+      "query": "从知识库里查一下配置项的具体结论",
+      "relevant_doc_ids": [
+        "file::FastAPI_服务部署手册"
+      ],
+      "reference_answer": "# FastAPI 服务部署手册 ## 接口 - GET /health：健康检查与索引状态。 - GET /stats：索引规模、检索路配置、重排器信息。 - POST /ingest：重新解析 data 目录并重建索引。 - POST /search：双路召回 + RRF + 重排，返回带分数的候选块。 - POST /ask：Agentic RAG 问答，返回答案、引用与每一步工具调用。 - POST /evaluate：执行 46 项指标评测并落盘报告。 ## 部署 Dockerfile 基于 python:3.11-slim，requirements.txt 安装依赖，uvico",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0137",
+      "query": "关于缺陷的处理方案，研发效能年度报告_长文档里怎么说的",
+      "relevant_doc_ids": [
+        "file::研发效能年度报告_长文档"
+      ],
+      "reference_answer": "# 研发效能年度报告（长文档样例） ## 一、年度概览 本年度研发中心共交付 142 个需求，平均交付周期 6.4 天，较上年缩短 18%。自动化测试覆盖率由 61% 提升至 84%。知识库累计接入 1200 份文档，约 400 万字。 ## 二、检索平台建设 ### 2.1 召回改造 单一向量召回在长文档与同义改写场景漏召明显。全年完成 BM25 与向量双路召回改造，使用 RRF 融合，k 取 60，候选池 30 条。Recall@5 从 71% 提升到 89%。 ### 2.2 重排模型 接入 bge-reranker-base 交叉编码器；CPU 环境下使用多特征重排降级方案。重排",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0138",
+      "query": "角色权限 的说明是什么",
+      "relevant_doc_ids": [
+        "file::接口鉴权与权限设计"
+      ],
+      "reference_answer": "# 接口鉴权与权限设计 ## 认证方式 所有写接口（/ingest、/evaluate）需要 Bearer Token；读接口默认开放，但支持按空间做文档级权限过滤。Function Calling 的工具调用继承调用者身份。 ## 角色 admin 可重建索引和运行评测；editor 可上传文档；viewer 只能检索和问答。权限过滤在召回阶段生效，避免越权内容进入重排和答案。 ## 审计 每次问答记录问题、工具调用链、引用文档与耗时；评测报告保留 baseline 对比结果，便于追踪改动影响。",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0139",
+      "query": "有没有关于多跳问题只回答了一半的记录",
+      "relevant_doc_ids": [
+        "ticket::TKT-1004"
+      ],
+      "reference_answer": "工单编号：TKT-1004 标题：多跳问题只回答了一半 description：问题同时涉及工单处理结论和文档解决方案，单次检索只命中工单，答案缺少文档侧依据。 status：已解决 priority：P2 root_cause：单次检索无法跨数据源拼接事实。 resolution：上线 Agentic RAG，问题拆解后分别调用工单与文档工具，正确率提升至 82%。 owner：Agent 组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0140",
+      "query": "关于搜索的处理方案，缓存与性能优化里怎么说的",
+      "relevant_doc_ids": [
+        "file::缓存与性能优化"
+      ],
+      "reference_answer": "# 缓存与性能优化 ## 延迟分布 单机 QPS 45、P95 延迟 1.8 秒；纯检索 P95 低于 120 毫秒。主要耗时在重排与 Agent 多轮工具调用。 ## 优化手段 - BM25 倒排表与向量矩阵在进程启动时一次性构建，查询期只读。 - 同义词扩展结果使用 LRU 缓存，缓存 10 万条查询。 - 评测中的消融实验可以关闭，避免重复检索放大耗时。 - 稠密向量与交叉编码器按需加载，默认离线模式不依赖 GPU。 ## 容量规划 1200 份文档约 400 万字，切分后约 1.2 万块；内存占用主要来自 TF-IDF 词表与倒排索引，单机 4GB 内存可承载。",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0141",
+      "query": "从知识库里查一下切分块 420 字符的具体结论",
+      "relevant_doc_ids": [
+        "file::文档解析与切分规范"
+      ],
+      "reference_answer": "# 文档解析与切分规范 ## 支持格式 PDF 使用 pypdf 逐页抽取文本；Word 使用 python-docx 抽取段落与表格；Excel 使用 openpyxl 逐工作表读取，表头与单元格拼成「列=值」形式；Markdown 与纯文本直接读取；工单来自 JSON；代码与 YAML 配置来自代码目录。 ## 切分策略 按标题与段落切分，每个切分块约 420 字符，块间重叠 70 字符。标题作为块的前缀写入文本，解决长文档脱离上下文后难以召回的问题。单文档最多 120 块，避免超大文件拖垮索引。 ## 质量检查 切分块长度建议在 40 到 672 字符之间；过短的碎片需要合并。解析",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0142",
+      "query": "拒答文案对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::无答案拒答策略"
+      ],
+      "reference_answer": "# 无答案拒答策略 ## 为什么要拒答 知识库问答里最危险的不是检索不到，而是检索不到还编造答案。改造前无答案场景误答率 23%，用户会把它当成权威结论。 ## 判定规则 1. 重排后的最高证据分低于阈值 0.16，判定无答案。 2. 问题关键词在证据中的覆盖率低于 0.12，判定为答非所问并触发改写重试。 3. Agent 所有工具均无命中时直接拒答，不再调用生成模型。 ## 拒答文案 统一返回「未在知识库中找到与问题相关的可靠依据，建议补充更具体的关键词或人工确认」，并保留工具调用轨迹供排查。 ## 效果 误答率由 23% 降至 9%。no_answer_false_positiv",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0143",
+      "query": "FastAPI_服务部署手册中有哪些值得关注的内容",
+      "relevant_doc_ids": [
+        "file::FastAPI_服务部署手册"
+      ],
+      "reference_answer": "# FastAPI 服务部署手册 ## 接口 - GET /health：健康检查与索引状态。 - GET /stats：索引规模、检索路配置、重排器信息。 - POST /ingest：重新解析 data 目录并重建索引。 - POST /search：双路召回 + RRF + 重排，返回带分数的候选块。 - POST /ask：Agentic RAG 问答，返回答案、引用与每一步工具调用。 - POST /evaluate：执行 46 项指标评测并落盘报告。 ## 部署 Dockerfile 基于 python:3.11-slim，requirements.txt 安装依赖，uvico",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0144",
+      "query": "从知识库里查一下扫描版 PDF 解析为空的具体结论",
+      "relevant_doc_ids": [
+        "ticket::TKT-1006"
+      ],
+      "reference_answer": "工单编号：TKT-1006 标题：扫描版 PDF 解析为空 description：部分老版制度 PDF 是扫描件，pypdf 抽取不到文本层，索引里没有内容。 status：处理中 priority：P3 root_cause：源文件没有文本层。 resolution：评估接入 OCR 前置流程。 owner：平台组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0145",
+      "query": "请解释外星语言机器翻译模块的评测指标",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0146",
+      "query": "容量规划对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::缓存与性能优化"
+      ],
+      "reference_answer": "# 缓存与性能优化 ## 延迟分布 单机 QPS 45、P95 延迟 1.8 秒；纯检索 P95 低于 120 毫秒。主要耗时在重排与 Agent 多轮工具调用。 ## 优化手段 - BM25 倒排表与向量矩阵在进程启动时一次性构建，查询期只读。 - 同义词扩展结果使用 LRU 缓存，缓存 10 万条查询。 - 评测中的消融实验可以关闭，避免重复检索放大耗时。 - 稠密向量与交叉编码器按需加载，默认离线模式不依赖 GPU。 ## 容量规划 1200 份文档约 400 万字，切分后约 1.2 万块；内存占用主要来自 TF-IDF 词表与倒排索引，单机 4GB 内存可承载。",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0147",
+      "query": "帮我梳理一下文档解析与切分规范的关键要点",
+      "relevant_doc_ids": [
+        "file::文档解析与切分规范"
+      ],
+      "reference_answer": "# 文档解析与切分规范 ## 支持格式 PDF 使用 pypdf 逐页抽取文本；Word 使用 python-docx 抽取段落与表格；Excel 使用 openpyxl 逐工作表读取，表头与单元格拼成「列=值」形式；Markdown 与纯文本直接读取；工单来自 JSON；代码与 YAML 配置来自代码目录。 ## 切分策略 按标题与段落切分，每个切分块约 420 字符，块间重叠 70 字符。标题作为块的前缀写入文本，解决长文档脱离上下文后难以召回的问题。单文档最多 120 块，避免超大文件拖垮索引。 ## 质量检查 切分块长度建议在 40 到 672 字符之间；过短的碎片需要合并。解析",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0148",
+      "query": "从知识库里查一下config的具体结论",
+      "relevant_doc_ids": [
+        "code::config.yaml"
+      ],
+      "reference_answer": "service: host: 0.0.0.0 port: 8000 workers: 1 retrieval: bm25_k1: 1.5 bm25_b: 0.75 rrf_k: 60 candidate_k: 30 top_k: 5 use_cross_encoder: false no_answer_threshold: 0.16 ingestion: chunk_size: 420 chunk_overlap: 70 max_chunks_per_doc: 120 evaluation: metric_count: 46 with",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0149",
+      "query": "扫描版 PDF 解析为空的处理结论是什么",
+      "relevant_doc_ids": [
+        "ticket::TKT-1006"
+      ],
+      "reference_answer": "工单编号：TKT-1006 标题：扫描版 PDF 解析为空 description：部分老版制度 PDF 是扫描件，pypdf 抽取不到文本层，索引里没有内容。 status：处理中 priority：P3 root_cause：源文件没有文本层。 resolution：评估接入 OCR 前置流程。 owner：平台组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0150",
+      "query": "扫描版 PDF 的说明是什么",
+      "relevant_doc_ids": [
+        "file::文档解析与切分规范"
+      ],
+      "reference_answer": "# 文档解析与切分规范 ## 支持格式 PDF 使用 pypdf 逐页抽取文本；Word 使用 python-docx 抽取段落与表格；Excel 使用 openpyxl 逐工作表读取，表头与单元格拼成「列=值」形式；Markdown 与纯文本直接读取；工单来自 JSON；代码与 YAML 配置来自代码目录。 ## 切分策略 按标题与段落切分，每个切分块约 420 字符，块间重叠 70 字符。标题作为块的前缀写入文本，解决长文档脱离上下文后难以召回的问题。单文档最多 120 块，避免超大文件拖垮索引。 ## 质量检查 切分块长度建议在 40 到 672 字符之间；过短的碎片需要合并。解析",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0151",
+      "query": "检索页面卡顿，接口响应延迟超过 3 秒的结论是什么，以及同义改写问法召回不到目标文档有哪些关键点",
+      "relevant_doc_ids": [
+        "ticket::TKT-1001",
+        "ticket::TKT-1002"
+      ],
+      "reference_answer": "工单编号：TKT-1001 标题：检索页面卡顿，接口响应延迟超过 3 秒 description：用户在知识库首页搜索时页面卡顿，/search 接口 P95 响应延迟从 300ms 升到 3.2s，复现于长文档批量导入后的第二天。 status：已解决 priority：P1 root_cause：向量召回候选池过大且未做重排，单次查询返回 200 条候选 工单编号：TKT-1002 标题：同义改写问法召回不到目标文档 description：文档写的是接口响应延迟，用户问页面卡顿，纯向量检索 Top5 未命中目标文档。 status：已解决 priority：P2 root_cause：单一向量召回对字面无交集的中文表达敏感。 resolution：改造为 BM25 + 向量双路召回，RRF 融合后 Reca",
+      "category": "multi_hop",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0152",
+      "query": "关于搜索的处理方案，混合检索架构设计里怎么说的",
+      "relevant_doc_ids": [
+        "file::混合检索架构设计"
+      ],
+      "reference_answer": "# 混合检索架构设计 ## 背景与目标 单一向量召回在长文档和同义改写场景存在漏召：长文档被切块后语义被稀释，用户用「页面卡顿」提问而文档写的是「接口响应延迟」时，稠密向量相似度不足。改造目标是在不增加过多延迟的前提下提升召回率与无答案场景的拒答准确率。 ## 双路召回 - BM25 路：Okapi BM25，k1=1.5，b=0.75，负责精确关键词、编号、错误码、专有名词的命中。 - 向量路：默认使用 TF-IDF 稀疏向量加同义词扩展，可选切换 sentence-transformers 稠密向量（BGE-small-zh）。向量路负责语义近似与同义改写。 - 中文分词采用单字加二元",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0153",
+      "query": "有没有关于Agentic_RAG_多跳问答方案的记录",
+      "relevant_doc_ids": [
+        "file::Agentic_RAG_多跳问答方案"
+      ],
+      "reference_answer": "# Agentic RAG 多跳问答方案 ## 问题 传统单次检索对「A 系统的超时问题在哪个工单里处理过，对应文档给出的解决方案是什么」这类多跳问题无能为力：一次检索只能命中一个事实源，且答案需要跨代码库、工单、文档三类数据源拼接。 ## 流程 1. 问题拆解：把并列或追问式问题拆成最小独立子问题，单跳问题保持一步。 2. 多轮检索：每个子问题通过 Function Calling 选择工具。工具共三个：search_documents（研发文档）、search_tickets（历史工单与缺陷）、search_codebase（代码与配置）。 3. 结果自检：检查证据分数与关键词覆盖率；",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0154",
+      "query": "重叠 70 字符 的说明是什么",
+      "relevant_doc_ids": [
+        "file::文档解析与切分规范"
+      ],
+      "reference_answer": "# 文档解析与切分规范 ## 支持格式 PDF 使用 pypdf 逐页抽取文本；Word 使用 python-docx 抽取段落与表格；Excel 使用 openpyxl 逐工作表读取，表头与单元格拼成「列=值」形式；Markdown 与纯文本直接读取；工单来自 JSON；代码与 YAML 配置来自代码目录。 ## 切分策略 按标题与段落切分，每个切分块约 420 字符，块间重叠 70 字符。标题作为块的前缀写入文本，解决长文档脱离上下文后难以召回的问题。单文档最多 120 块，避免超大文件拖垮索引。 ## 质量检查 切分块长度建议在 40 到 672 字符之间；过短的碎片需要合并。解析",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0155",
+      "query": "请给出不存在的配置参数 quantum_cache_size 的默认值，有没有历史工单",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0156",
+      "query": "从知识库里查一下多跳问题只回答了一半的具体结论",
+      "relevant_doc_ids": [
+        "ticket::TKT-1004"
+      ],
+      "reference_answer": "工单编号：TKT-1004 标题：多跳问题只回答了一半 description：问题同时涉及工单处理结论和文档解决方案，单次检索只命中工单，答案缺少文档侧依据。 status：已解决 priority：P2 root_cause：单次检索无法跨数据源拼接事实。 resolution：上线 Agentic RAG，问题拆解后分别调用工单与文档工具，正确率提升至 82%。 owner：Agent 组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0157",
+      "query": "关于排序的处理方案，混合检索架构设计里怎么说的",
+      "relevant_doc_ids": [
+        "file::混合检索架构设计"
+      ],
+      "reference_answer": "# 混合检索架构设计 ## 背景与目标 单一向量召回在长文档和同义改写场景存在漏召：长文档被切块后语义被稀释，用户用「页面卡顿」提问而文档写的是「接口响应延迟」时，稠密向量相似度不足。改造目标是在不增加过多延迟的前提下提升召回率与无答案场景的拒答准确率。 ## 双路召回 - BM25 路：Okapi BM25，k1=1.5，b=0.75，负责精确关键词、编号、错误码、专有名词的命中。 - 向量路：默认使用 TF-IDF 稀疏向量加同义词扩展，可选切换 sentence-transformers 稠密向量（BGE-small-zh）。向量路负责语义近似与同义改写。 - 中文分词采用单字加二元",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0158",
+      "query": "Docker 部署后健康检查失败的结论是什么，以及长文档章节问题召回错误有哪些关键点",
+      "relevant_doc_ids": [
+        "ticket::TKT-1007",
+        "ticket::TKT-1008"
+      ],
+      "reference_answer": "工单编号：TKT-1007 标题：Docker 部署后健康检查失败 description：容器启动后 /health 返回 503，索引目录未挂载导致检索器为空。 status：已解决 priority：P1 root_cause：compose 文件缺少 data 目录 volume。 resolution：挂载 ./data:/app/data，启动时 工单编号：TKT-1008 标题：长文档章节问题召回错误 description：年度报告中的「评测体系」章节问题召回到了「年度概览」，章节标题没有进入切分块。 status：已解决 priority：P2 root_cause：切分时丢弃了标题上下文。 resolution：切分块文本前缀加入标题路径，长文档 Recall@5 提升明显。 owner：检索",
+      "category": "multi_hop",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0159",
+      "query": "关于评估的处理方案，FastAPI_服务部署手册里怎么说的",
+      "relevant_doc_ids": [
+        "file::FastAPI_服务部署手册"
+      ],
+      "reference_answer": "# FastAPI 服务部署手册 ## 接口 - GET /health：健康检查与索引状态。 - GET /stats：索引规模、检索路配置、重排器信息。 - POST /ingest：重新解析 data 目录并重建索引。 - POST /search：双路召回 + RRF + 重排，返回带分数的候选块。 - POST /ask：Agentic RAG 问答，返回答案、引用与每一步工具调用。 - POST /evaluate：执行 46 项指标评测并落盘报告。 ## 部署 Dockerfile 基于 python:3.11-slim，requirements.txt 安装依赖，uvico",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0160",
+      "query": "有没有关于retrieval_service的记录",
+      "relevant_doc_ids": [
+        "code::retrieval_service.py"
+      ],
+      "reference_answer": "\"\"\"检索服务示意代码：双路召回 + RRF 融合 + 重排。\"\"\" from dataclasses import dataclass @dataclass class RetrievalConfig: bm25_k1: float = 1.5 bm25_b: float = 0.75 rrf_k: int = 60 candidate_k: int = 30 top_k: int = 5 use_cross_encoder: bool = False def rrf_fuse(rank_lists: list[list[str]],",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0161",
+      "query": "有没有关于agent_orchestrator的记录",
+      "relevant_doc_ids": [
+        "code::agent_orchestrator.py"
+      ],
+      "reference_answer": "\"\"\"Agent 编排示意代码：Function Calling 工具循环与自检。\"\"\" TOOLS = [\"search_documents\", \"search_tickets\", \"search_codebase\"] NO_ANSWER_THRESHOLD = 0.16 MAX_STEPS = 6 def decompose(question: str) -> list[str]: \"\"\"把并列问题拆成子问题，单跳问题保持一步。\"\"\" parts = [p.strip() for p in question.split(\"；\") if p.strip()] re",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0162",
+      "query": "从知识库里查一下无答案误答率的具体结论",
+      "relevant_doc_ids": [
+        "file::混合检索架构设计"
+      ],
+      "reference_answer": "# 混合检索架构设计 ## 背景与目标 单一向量召回在长文档和同义改写场景存在漏召：长文档被切块后语义被稀释，用户用「页面卡顿」提问而文档写的是「接口响应延迟」时，稠密向量相似度不足。改造目标是在不增加过多延迟的前提下提升召回率与无答案场景的拒答准确率。 ## 双路召回 - BM25 路：Okapi BM25，k1=1.5，b=0.75，负责精确关键词、编号、错误码、专有名词的命中。 - 向量路：默认使用 TF-IDF 稀疏向量加同义词扩展，可选切换 sentence-transformers 稠密向量（BGE-small-zh）。向量路负责语义近似与同义改写。 - 中文分词采用单字加二元",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0163",
+      "query": "检索平台建设 的说明是什么",
+      "relevant_doc_ids": [
+        "file::研发效能年度报告_长文档"
+      ],
+      "reference_answer": "# 研发效能年度报告（长文档样例） ## 一、年度概览 本年度研发中心共交付 142 个需求，平均交付周期 6.4 天，较上年缩短 18%。自动化测试覆盖率由 61% 提升至 84%。知识库累计接入 1200 份文档，约 400 万字。 ## 二、检索平台建设 ### 2.1 召回改造 单一向量召回在长文档与同义改写场景漏召明显。全年完成 BM25 与向量双路召回改造，使用 RRF 融合，k 取 60，候选池 30 条。Recall@5 从 71% 提升到 89%。 ### 2.2 重排模型 接入 bge-reranker-base 交叉编码器；CPU 环境下使用多特征重排降级方案。重排",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0164",
+      "query": "关于知识库的处理方案，混合检索架构设计里怎么说的",
+      "relevant_doc_ids": [
+        "file::混合检索架构设计"
+      ],
+      "reference_answer": "# 混合检索架构设计 ## 背景与目标 单一向量召回在长文档和同义改写场景存在漏召：长文档被切块后语义被稀释，用户用「页面卡顿」提问而文档写的是「接口响应延迟」时，稠密向量相似度不足。改造目标是在不增加过多延迟的前提下提升召回率与无答案场景的拒答准确率。 ## 双路召回 - BM25 路：Okapi BM25，k1=1.5，b=0.75，负责精确关键词、编号、错误码、专有名词的命中。 - 向量路：默认使用 TF-IDF 稀疏向量加同义词扩展，可选切换 sentence-transformers 稠密向量（BGE-small-zh）。向量路负责语义近似与同义改写。 - 中文分词采用单字加二元",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0165",
+      "query": "检索效果差怎么办对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::知识库运营FAQ"
+      ],
+      "reference_answer": "# 知识库运营 FAQ ## 如何新增文档 把 PDF、Word、Excel 或 Markdown 放入 data/documents 目录，调用 POST /ingest 重建索引。索引重建是原子替换，查询期间不需要停机。 ## 检索效果差怎么办 先确认问题里是否包含文档中的专有名词或编号；如果是同义改写，检查同义词表是否覆盖该表达。长文档问题可以补上章节标题。必要时把 CANDIDATE_K 从 30 调到 50。 ## 为什么回答是拒答 证据分低于 0.16 或关键词覆盖率低于 0.12 时会触发拒答。可以补充更具体的关键词，或确认文档是否真的收录在知识库中。 ## 工单和代码也",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0166",
+      "query": "请介绍一下无答案问题被编造答案",
+      "relevant_doc_ids": [
+        "ticket::TKT-1003"
+      ],
+      "reference_answer": "工单编号：TKT-1003 标题：无答案问题被编造答案 description：用户询问不存在的配置项，系统返回了一段看似合理但实际错误的说明，误答率统计为 23%。 status：已解决 priority：P1 root_cause：生成模块没有证据分数阈值与拒答分支。 resolution：引入 0.16 证据分阈值与关键词覆盖率自检，误答率降至 9%。 owner：算法组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0167",
+      "query": "有没有关于扫描版 PDF 解析为空的记录",
+      "relevant_doc_ids": [
+        "ticket::TKT-1006"
+      ],
+      "reference_answer": "工单编号：TKT-1006 标题：扫描版 PDF 解析为空 description：部分老版制度 PDF 是扫描件，pypdf 抽取不到文本层，索引里没有内容。 status：处理中 priority：P3 root_cause：源文件没有文本层。 resolution：评估接入 OCR 前置流程。 owner：平台组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0168",
+      "query": "关于缺陷的处理方案，RAGAS 回归未拦住指标退化里怎么说的",
+      "relevant_doc_ids": [
+        "ticket::TKT-1009"
+      ],
+      "reference_answer": "工单编号：TKT-1009 标题：RAGAS 回归未拦住指标退化 description：一次改动后 recall@5 下降 4 个点，但人工评审到第三轮才发现。 status：已解决 priority：P2 root_cause：缺少 baseline 自动对比。 resolution：评测流水线支持传入 baseline 报告，自动计算 regression_pass_rate。 owner：评测组",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0169",
+      "query": "关于评估的处理方案，长文档章节问题召回错误里怎么说的",
+      "relevant_doc_ids": [
+        "ticket::TKT-1008"
+      ],
+      "reference_answer": "工单编号：TKT-1008 标题：长文档章节问题召回错误 description：年度报告中的「评测体系」章节问题召回到了「年度概览」，章节标题没有进入切分块。 status：已解决 priority：P2 root_cause：切分时丢弃了标题上下文。 resolution：切分块文本前缀加入标题路径，长文档 Recall@5 提升明显。 owner：检索组",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0170",
+      "query": "查看评测结果对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::知识库运营FAQ"
+      ],
+      "reference_answer": "# 知识库运营 FAQ ## 如何新增文档 把 PDF、Word、Excel 或 Markdown 放入 data/documents 目录，调用 POST /ingest 重建索引。索引重建是原子替换，查询期间不需要停机。 ## 检索效果差怎么办 先确认问题里是否包含文档中的专有名词或编号；如果是同义改写，检查同义词表是否覆盖该表达。长文档问题可以补上章节标题。必要时把 CANDIDATE_K 从 30 调到 50。 ## 为什么回答是拒答 证据分低于 0.16 或关键词覆盖率低于 0.12 时会触发拒答。可以补充更具体的关键词，或确认文档是否真的收录在知识库中。 ## 工单和代码也",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0171",
+      "query": "无答案问题被编造答案的结论是什么，以及多跳问题只回答了一半有哪些关键点",
+      "relevant_doc_ids": [
+        "ticket::TKT-1003",
+        "ticket::TKT-1004"
+      ],
+      "reference_answer": "工单编号：TKT-1003 标题：无答案问题被编造答案 description：用户询问不存在的配置项，系统返回了一段看似合理但实际错误的说明，误答率统计为 23%。 status：已解决 priority：P1 root_cause：生成模块没有证据分数阈值与拒答分支。 resolution：引入 0.16 证据分阈值与关键词覆盖率自检，误答率降至 9%。 工单编号：TKT-1004 标题：多跳问题只回答了一半 description：问题同时涉及工单处理结论和文档解决方案，单次检索只命中工单，答案缺少文档侧依据。 status：已解决 priority：P2 root_cause：单次检索无法跨数据源拼接事实。 resolution：上线 Agentic RAG，问题拆解后分别调用工单与文档工具，正确率提升至",
+      "category": "multi_hop",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0172",
+      "query": "公司 2035 年的 Mars colony 排期如何，文档在哪里",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0173",
+      "query": "从知识库里查一下问题拆解的具体结论",
+      "relevant_doc_ids": [
+        "file::Agentic_RAG_多跳问答方案"
+      ],
+      "reference_answer": "# Agentic RAG 多跳问答方案 ## 问题 传统单次检索对「A 系统的超时问题在哪个工单里处理过，对应文档给出的解决方案是什么」这类多跳问题无能为力：一次检索只能命中一个事实源，且答案需要跨代码库、工单、文档三类数据源拼接。 ## 流程 1. 问题拆解：把并列或追问式问题拆成最小独立子问题，单跳问题保持一步。 2. 多轮检索：每个子问题通过 Function Calling 选择工具。工具共三个：search_documents（研发文档）、search_tickets（历史工单与缺陷）、search_codebase（代码与配置）。 3. 结果自检：检查证据分数与关键词覆盖率；",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0174",
+      "query": "年度报告里的下一年规划部分讲了什么",
+      "relevant_doc_ids": [
+        "file::研发效能年度报告_长文档"
+      ],
+      "reference_answer": "# 研发效能年度报告（长文档样例） ## 一、年度概览 本年度研发中心共交付 142 个需求，平均交付周期 6.4 天，较上年缩短 18%。自动化测试覆盖率由 61% 提升至 84%。知识库累计接入 1200 份文档，约 400 万字。 ## 二、检索平台建设 ### 2.1 召回改造 单一向量召回在长文档与同义改写场景漏召明显。全年完成 BM25 与向量双路召回改造，使用 RRF 融合，k 取 60，候选池 30 条。Recall@5 从 71% 提升到 89%。 ### 2.2 重排模型 接入 bge-reranker-base 交叉编码器；CPU 环境下使用多特征重排降级方案。重排单独贡献约 6 个百分点的 Recall@5 提升。 ### 2.3 无答案治理 无答案场景误答率由 23% 降到 9%，通过证据分数阈值与关键词覆盖率双重判定实现。 ## 三、Agent 能力建",
+      "category": "long_doc",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0175",
+      "query": "有没有关于混合检索架构设计的记录",
+      "relevant_doc_ids": [
+        "file::混合检索架构设计"
+      ],
+      "reference_answer": "# 混合检索架构设计 ## 背景与目标 单一向量召回在长文档和同义改写场景存在漏召：长文档被切块后语义被稀释，用户用「页面卡顿」提问而文档写的是「接口响应延迟」时，稠密向量相似度不足。改造目标是在不增加过多延迟的前提下提升召回率与无答案场景的拒答准确率。 ## 双路召回 - BM25 路：Okapi BM25，k1=1.5，b=0.75，负责精确关键词、编号、错误码、专有名词的命中。 - 向量路：默认使用 TF-IDF 稀疏向量加同义词扩展，可选切换 sentence-transformers 稠密向量（BGE-small-zh）。向量路负责语义近似与同义改写。 - 中文分词采用单字加二元",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0176",
+      "query": "请介绍一下同义改写问法召回不到目标文档",
+      "relevant_doc_ids": [
+        "ticket::TKT-1002"
+      ],
+      "reference_answer": "工单编号：TKT-1002 标题：同义改写问法召回不到目标文档 description：文档写的是接口响应延迟，用户问页面卡顿，纯向量检索 Top5 未命中目标文档。 status：已解决 priority：P2 root_cause：单一向量召回对字面无交集的中文表达敏感。 resolution：改造为 BM25 + 向量双路召回，RRF 融合后 Recall@5 提升至 89%。 owner：检索组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0177",
+      "query": "关于缺陷的处理方案，无答案问题被编造答案里怎么说的",
+      "relevant_doc_ids": [
+        "ticket::TKT-1003"
+      ],
+      "reference_answer": "工单编号：TKT-1003 标题：无答案问题被编造答案 description：用户询问不存在的配置项，系统返回了一段看似合理但实际错误的说明，误答率统计为 23%。 status：已解决 priority：P1 root_cause：生成模块没有证据分数阈值与拒答分支。 resolution：引入 0.16 证据分阈值与关键词覆盖率自检，误答率降至 9%。 owner：算法组",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0178",
+      "query": "RRF 融合对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::混合检索架构设计"
+      ],
+      "reference_answer": "# 混合检索架构设计 ## 背景与目标 单一向量召回在长文档和同义改写场景存在漏召：长文档被切块后语义被稀释，用户用「页面卡顿」提问而文档写的是「接口响应延迟」时，稠密向量相似度不足。改造目标是在不增加过多延迟的前提下提升召回率与无答案场景的拒答准确率。 ## 双路召回 - BM25 路：Okapi BM25，k1=1.5，b=0.75，负责精确关键词、编号、错误码、专有名词的命中。 - 向量路：默认使用 TF-IDF 稀疏向量加同义词扩展，可选切换 sentence-transformers 稠密向量（BGE-small-zh）。向量路负责语义近似与同义改写。 - 中文分词采用单字加二元",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0179",
+      "query": "关于缺陷的处理方案，Agentic_RAG_多跳问答方案里怎么说的",
+      "relevant_doc_ids": [
+        "file::Agentic_RAG_多跳问答方案"
+      ],
+      "reference_answer": "# Agentic RAG 多跳问答方案 ## 问题 传统单次检索对「A 系统的超时问题在哪个工单里处理过，对应文档给出的解决方案是什么」这类多跳问题无能为力：一次检索只能命中一个事实源，且答案需要跨代码库、工单、文档三类数据源拼接。 ## 流程 1. 问题拆解：把并列或追问式问题拆成最小独立子问题，单跳问题保持一步。 2. 多轮检索：每个子问题通过 Function Calling 选择工具。工具共三个：search_documents（研发文档）、search_tickets（历史工单与缺陷）、search_codebase（代码与配置）。 3. 结果自检：检查证据分数与关键词覆盖率；",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0180",
+      "query": "Docker 部署 的说明是什么",
+      "relevant_doc_ids": [
+        "file::FastAPI_服务部署手册"
+      ],
+      "reference_answer": "# FastAPI 服务部署手册 ## 接口 - GET /health：健康检查与索引状态。 - GET /stats：索引规模、检索路配置、重排器信息。 - POST /ingest：重新解析 data 目录并重建索引。 - POST /search：双路召回 + RRF + 重排，返回带分数的候选块。 - POST /ask：Agentic RAG 问答，返回答案、引用与每一步工具调用。 - POST /evaluate：执行 46 项指标评测并落盘报告。 ## 部署 Dockerfile 基于 python:3.11-slim，requirements.txt 安装依赖，uvico",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0181",
+      "query": "RAGAS 回归未拦住指标退化的处理结论是什么",
+      "relevant_doc_ids": [
+        "ticket::TKT-1009"
+      ],
+      "reference_answer": "工单编号：TKT-1009 标题：RAGAS 回归未拦住指标退化 description：一次改动后 recall@5 下降 4 个点，但人工评审到第三轮才发现。 status：已解决 priority：P2 root_cause：缺少 baseline 自动对比。 resolution：评测流水线支持传入 baseline 报告，自动计算 regression_pass_rate。 owner：评测组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0182",
+      "query": "检索页面卡顿，接口响应延迟超过 3 秒对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "ticket::TKT-1001"
+      ],
+      "reference_answer": "工单编号：TKT-1001 标题：检索页面卡顿，接口响应延迟超过 3 秒 description：用户在知识库首页搜索时页面卡顿，/search 接口 P95 响应延迟从 300ms 升到 3.2s，复现于长文档批量导入后的第二天。 status：已解决 priority：P1 root_cause：向量召回候选池过大且未做重排，单次查询返回 200 条候选项。 resolution：把 CANDIDATE_K 收敛到 30 并接入重排模型，延迟回落到 1.8s。 owner：检索组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0183",
+      "query": "谁在 1999 年提交了这个仓库的 GraphQL 迁移工单，谁负责维护",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0184",
+      "query": "从知识库里查一下工单和代码索引的具体结论",
+      "relevant_doc_ids": [
+        "file::知识库运营FAQ"
+      ],
+      "reference_answer": "# 知识库运营 FAQ ## 如何新增文档 把 PDF、Word、Excel 或 Markdown 放入 data/documents 目录，调用 POST /ingest 重建索引。索引重建是原子替换，查询期间不需要停机。 ## 检索效果差怎么办 先确认问题里是否包含文档中的专有名词或编号；如果是同义改写，检查同义词表是否覆盖该表达。长文档问题可以补上章节标题。必要时把 CANDIDATE_K 从 30 调到 50。 ## 为什么回答是拒答 证据分低于 0.16 或关键词覆盖率低于 0.12 时会触发拒答。可以补充更具体的关键词，或确认文档是否真的收录在知识库中。 ## 工单和代码也",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0185",
+      "query": "请给出不存在的配置参数 quantum_cache_size 的默认值",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0186",
+      "query": "Bearer Token 的说明是什么",
+      "relevant_doc_ids": [
+        "file::接口鉴权与权限设计"
+      ],
+      "reference_answer": "# 接口鉴权与权限设计 ## 认证方式 所有写接口（/ingest、/evaluate）需要 Bearer Token；读接口默认开放，但支持按空间做文档级权限过滤。Function Calling 的工具调用继承调用者身份。 ## 角色 admin 可重建索引和运行评测；editor 可上传文档；viewer 只能检索和问答。权限过滤在召回阶段生效，避免越权内容进入重排和答案。 ## 审计 每次问答记录问题、工具调用链、引用文档与耗时；评测报告保留 baseline 对比结果，便于追踪改动影响。",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0187",
+      "query": "文档级权限过滤对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::接口鉴权与权限设计"
+      ],
+      "reference_answer": "# 接口鉴权与权限设计 ## 认证方式 所有写接口（/ingest、/evaluate）需要 Bearer Token；读接口默认开放，但支持按空间做文档级权限过滤。Function Calling 的工具调用继承调用者身份。 ## 角色 admin 可重建索引和运行评测；editor 可上传文档；viewer 只能检索和问答。权限过滤在召回阶段生效，避免越权内容进入重排和答案。 ## 审计 每次问答记录问题、工具调用链、引用文档与耗时；评测报告保留 baseline 对比结果，便于追踪改动影响。",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0188",
+      "query": "误答率 23% 降至 9%对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::无答案拒答策略"
+      ],
+      "reference_answer": "# 无答案拒答策略 ## 为什么要拒答 知识库问答里最危险的不是检索不到，而是检索不到还编造答案。改造前无答案场景误答率 23%，用户会把它当成权威结论。 ## 判定规则 1. 重排后的最高证据分低于阈值 0.16，判定无答案。 2. 问题关键词在证据中的覆盖率低于 0.12，判定为答非所问并触发改写重试。 3. Agent 所有工具均无命中时直接拒答，不再调用生成模型。 ## 拒答文案 统一返回「未在知识库中找到与问题相关的可靠依据，建议补充更具体的关键词或人工确认」，并保留工具调用轨迹供排查。 ## 效果 误答率由 23% 降至 9%。no_answer_false_positiv",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0189",
+      "query": "角色权限对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::接口鉴权与权限设计"
+      ],
+      "reference_answer": "# 接口鉴权与权限设计 ## 认证方式 所有写接口（/ingest、/evaluate）需要 Bearer Token；读接口默认开放，但支持按空间做文档级权限过滤。Function Calling 的工具调用继承调用者身份。 ## 角色 admin 可重建索引和运行评测；editor 可上传文档；viewer 只能检索和问答。权限过滤在召回阶段生效，避免越权内容进入重排和答案。 ## 审计 每次问答记录问题、工具调用链、引用文档与耗时；评测报告保留 baseline 对比结果，便于追踪改动影响。",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0190",
+      "query": "Recall@5 提升对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::混合检索架构设计"
+      ],
+      "reference_answer": "# 混合检索架构设计 ## 背景与目标 单一向量召回在长文档和同义改写场景存在漏召：长文档被切块后语义被稀释，用户用「页面卡顿」提问而文档写的是「接口响应延迟」时，稠密向量相似度不足。改造目标是在不增加过多延迟的前提下提升召回率与无答案场景的拒答准确率。 ## 双路召回 - BM25 路：Okapi BM25，k1=1.5，b=0.75，负责精确关键词、编号、错误码、专有名词的命中。 - 向量路：默认使用 TF-IDF 稀疏向量加同义词扩展，可选切换 sentence-transformers 稠密向量（BGE-small-zh）。向量路负责语义近似与同义改写。 - 中文分词采用单字加二元",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0191",
+      "query": "关于缺陷的处理方案，Docker 部署后健康检查失败里怎么说的",
+      "relevant_doc_ids": [
+        "ticket::TKT-1007"
+      ],
+      "reference_answer": "工单编号：TKT-1007 标题：Docker 部署后健康检查失败 description：容器启动后 /health 返回 503，索引目录未挂载导致检索器为空。 status：已解决 priority：P1 root_cause：compose 文件缺少 data 目录 volume。 resolution：挂载 ./data:/app/data，启动时自动重建索引。 owner：运维组",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0192",
+      "query": "从知识库里查一下扫描版 PDF的具体结论",
+      "relevant_doc_ids": [
+        "file::文档解析与切分规范"
+      ],
+      "reference_answer": "# 文档解析与切分规范 ## 支持格式 PDF 使用 pypdf 逐页抽取文本；Word 使用 python-docx 抽取段落与表格；Excel 使用 openpyxl 逐工作表读取，表头与单元格拼成「列=值」形式；Markdown 与纯文本直接读取；工单来自 JSON；代码与 YAML 配置来自代码目录。 ## 切分策略 按标题与段落切分，每个切分块约 420 字符，块间重叠 70 字符。标题作为块的前缀写入文本，解决长文档脱离上下文后难以召回的问题。单文档最多 120 块，避免超大文件拖垮索引。 ## 质量检查 切分块长度建议在 40 到 672 字符之间；过短的碎片需要合并。解析",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0193",
+      "query": "从知识库里查一下标题前缀的具体结论",
+      "relevant_doc_ids": [
+        "file::文档解析与切分规范"
+      ],
+      "reference_answer": "# 文档解析与切分规范 ## 支持格式 PDF 使用 pypdf 逐页抽取文本；Word 使用 python-docx 抽取段落与表格；Excel 使用 openpyxl 逐工作表读取，表头与单元格拼成「列=值」形式；Markdown 与纯文本直接读取；工单来自 JSON；代码与 YAML 配置来自代码目录。 ## 切分策略 按标题与段落切分，每个切分块约 420 字符，块间重叠 70 字符。标题作为块的前缀写入文本，解决长文档脱离上下文后难以召回的问题。单文档最多 120 块，避免超大文件拖垮索引。 ## 质量检查 切分块长度建议在 40 到 672 字符之间；过短的碎片需要合并。解析",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0194",
+      "query": "关于搜索的处理方案，FastAPI_服务部署手册里怎么说的",
+      "relevant_doc_ids": [
+        "file::FastAPI_服务部署手册"
+      ],
+      "reference_answer": "# FastAPI 服务部署手册 ## 接口 - GET /health：健康检查与索引状态。 - GET /stats：索引规模、检索路配置、重排器信息。 - POST /ingest：重新解析 data 目录并重建索引。 - POST /search：双路召回 + RRF + 重排，返回带分数的候选块。 - POST /ask：Agentic RAG 问答，返回答案、引用与每一步工具调用。 - POST /evaluate：执行 46 项指标评测并落盘报告。 ## 部署 Dockerfile 基于 python:3.11-slim，requirements.txt 安装依赖，uvico",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0195",
+      "query": "从知识库里查一下Agent 能力建设的具体结论",
+      "relevant_doc_ids": [
+        "file::研发效能年度报告_长文档"
+      ],
+      "reference_answer": "# 研发效能年度报告（长文档样例） ## 一、年度概览 本年度研发中心共交付 142 个需求，平均交付周期 6.4 天，较上年缩短 18%。自动化测试覆盖率由 61% 提升至 84%。知识库累计接入 1200 份文档，约 400 万字。 ## 二、检索平台建设 ### 2.1 召回改造 单一向量召回在长文档与同义改写场景漏召明显。全年完成 BM25 与向量双路召回改造，使用 RRF 融合，k 取 60，候选池 30 条。Recall@5 从 71% 提升到 89%。 ### 2.2 重排模型 接入 bge-reranker-base 交叉编码器；CPU 环境下使用多特征重排降级方案。重排",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0196",
+      "query": "PDF Word Excel 解析对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::文档解析与切分规范"
+      ],
+      "reference_answer": "# 文档解析与切分规范 ## 支持格式 PDF 使用 pypdf 逐页抽取文本；Word 使用 python-docx 抽取段落与表格；Excel 使用 openpyxl 逐工作表读取，表头与单元格拼成「列=值」形式；Markdown 与纯文本直接读取；工单来自 JSON；代码与 YAML 配置来自代码目录。 ## 切分策略 按标题与段落切分，每个切分块约 420 字符，块间重叠 70 字符。标题作为块的前缀写入文本，解决长文档脱离上下文后难以召回的问题。单文档最多 120 块，避免超大文件拖垮索引。 ## 质量检查 切分块长度建议在 40 到 672 字符之间；过短的碎片需要合并。解析",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0197",
+      "query": "量子色动力学在知识库里的部署方案是什么，有没有历史工单",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0198",
+      "query": "关键词覆盖率 的说明是什么",
+      "relevant_doc_ids": [
+        "file::无答案拒答策略"
+      ],
+      "reference_answer": "# 无答案拒答策略 ## 为什么要拒答 知识库问答里最危险的不是检索不到，而是检索不到还编造答案。改造前无答案场景误答率 23%，用户会把它当成权威结论。 ## 判定规则 1. 重排后的最高证据分低于阈值 0.16，判定无答案。 2. 问题关键词在证据中的覆盖率低于 0.12，判定为答非所问并触发改写重试。 3. Agent 所有工具均无命中时直接拒答，不再调用生成模型。 ## 拒答文案 统一返回「未在知识库中找到与问题相关的可靠依据，建议补充更具体的关键词或人工确认」，并保留工具调用轨迹供排查。 ## 效果 误答率由 23% 降至 9%。no_answer_false_positiv",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0199",
+      "query": "关于排序的处理方案，研发效能年度报告_长文档里怎么说的",
+      "relevant_doc_ids": [
+        "file::研发效能年度报告_长文档"
+      ],
+      "reference_answer": "# 研发效能年度报告（长文档样例） ## 一、年度概览 本年度研发中心共交付 142 个需求，平均交付周期 6.4 天，较上年缩短 18%。自动化测试覆盖率由 61% 提升至 84%。知识库累计接入 1200 份文档，约 400 万字。 ## 二、检索平台建设 ### 2.1 召回改造 单一向量召回在长文档与同义改写场景漏召明显。全年完成 BM25 与向量双路召回改造，使用 RRF 融合，k 取 60，候选池 30 条。Recall@5 从 71% 提升到 89%。 ### 2.2 重排模型 接入 bge-reranker-base 交叉编码器；CPU 环境下使用多特征重排降级方案。重排",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0200",
+      "query": "关于搜索的处理方案，多跳问题只回答了一半里怎么说的",
+      "relevant_doc_ids": [
+        "ticket::TKT-1004"
+      ],
+      "reference_answer": "工单编号：TKT-1004 标题：多跳问题只回答了一半 description：问题同时涉及工单处理结论和文档解决方案，单次检索只命中工单，答案缺少文档侧依据。 status：已解决 priority：P2 root_cause：单次检索无法跨数据源拼接事实。 resolution：上线 Agentic RAG，问题拆解后分别调用工单与文档工具，正确率提升至 82%。 owner：Agent 组",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0201",
+      "query": "从知识库里查一下RRF 融合的具体结论",
+      "relevant_doc_ids": [
+        "file::混合检索架构设计"
+      ],
+      "reference_answer": "# 混合检索架构设计 ## 背景与目标 单一向量召回在长文档和同义改写场景存在漏召：长文档被切块后语义被稀释，用户用「页面卡顿」提问而文档写的是「接口响应延迟」时，稠密向量相似度不足。改造目标是在不增加过多延迟的前提下提升召回率与无答案场景的拒答准确率。 ## 双路召回 - BM25 路：Okapi BM25，k1=1.5，b=0.75，负责精确关键词、编号、错误码、专有名词的命中。 - 向量路：默认使用 TF-IDF 稀疏向量加同义词扩展，可选切换 sentence-transformers 稠密向量（BGE-small-zh）。向量路负责语义近似与同义改写。 - 中文分词采用单字加二元",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0202",
+      "query": "关于知识库的处理方案，接口鉴权与权限设计里怎么说的",
+      "relevant_doc_ids": [
+        "file::接口鉴权与权限设计"
+      ],
+      "reference_answer": "# 接口鉴权与权限设计 ## 认证方式 所有写接口（/ingest、/evaluate）需要 Bearer Token；读接口默认开放，但支持按空间做文档级权限过滤。Function Calling 的工具调用继承调用者身份。 ## 角色 admin 可重建索引和运行评测；editor 可上传文档；viewer 只能检索和问答。权限过滤在召回阶段生效，避免越权内容进入重排和答案。 ## 审计 每次问答记录问题、工具调用链、引用文档与耗时；评测报告保留 baseline 对比结果，便于追踪改动影响。",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0203",
+      "query": "检索平台建设对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::研发效能年度报告_长文档"
+      ],
+      "reference_answer": "# 研发效能年度报告（长文档样例） ## 一、年度概览 本年度研发中心共交付 142 个需求，平均交付周期 6.4 天，较上年缩短 18%。自动化测试覆盖率由 61% 提升至 84%。知识库累计接入 1200 份文档，约 400 万字。 ## 二、检索平台建设 ### 2.1 召回改造 单一向量召回在长文档与同义改写场景漏召明显。全年完成 BM25 与向量双路召回改造，使用 RRF 融合，k 取 60，候选池 30 条。Recall@5 从 71% 提升到 89%。 ### 2.2 重排模型 接入 bge-reranker-base 交叉编码器；CPU 环境下使用多特征重排降级方案。重排",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0204",
+      "query": "研发效能年度报告_长文档中有哪些值得关注的内容",
+      "relevant_doc_ids": [
+        "file::研发效能年度报告_长文档"
+      ],
+      "reference_answer": "# 研发效能年度报告（长文档样例） ## 一、年度概览 本年度研发中心共交付 142 个需求，平均交付周期 6.4 天，较上年缩短 18%。自动化测试覆盖率由 61% 提升至 84%。知识库累计接入 1200 份文档，约 400 万字。 ## 二、检索平台建设 ### 2.1 召回改造 单一向量召回在长文档与同义改写场景漏召明显。全年完成 BM25 与向量双路召回改造，使用 RRF 融合，k 取 60，候选池 30 条。Recall@5 从 71% 提升到 89%。 ### 2.2 重排模型 接入 bge-reranker-base 交叉编码器；CPU 环境下使用多特征重排降级方案。重排",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0205",
+      "query": "关于接口响应延迟的处理方案，混合检索架构设计里怎么说的",
+      "relevant_doc_ids": [
+        "file::混合检索架构设计"
+      ],
+      "reference_answer": "# 混合检索架构设计 ## 背景与目标 单一向量召回在长文档和同义改写场景存在漏召：长文档被切块后语义被稀释，用户用「页面卡顿」提问而文档写的是「接口响应延迟」时，稠密向量相似度不足。改造目标是在不增加过多延迟的前提下提升召回率与无答案场景的拒答准确率。 ## 双路召回 - BM25 路：Okapi BM25，k1=1.5，b=0.75，负责精确关键词、编号、错误码、专有名词的命中。 - 向量路：默认使用 TF-IDF 稀疏向量加同义词扩展，可选切换 sentence-transformers 稠密向量（BGE-small-zh）。向量路负责语义近似与同义改写。 - 中文分词采用单字加二元",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0206",
+      "query": "量子色动力学在知识库里的部署方案是什么",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0207",
+      "query": "帮我梳理一下Excel 文档导入后表格内容丢失的关键要点",
+      "relevant_doc_ids": [
+        "ticket::TKT-1005"
+      ],
+      "reference_answer": "工单编号：TKT-1005 标题：Excel 文档导入后表格内容丢失 description：导入带公式的 Excel 后，评测表内容为空，检索不到指标数值。 status：处理中 priority：P2 root_cause：openpyxl 读取公式单元格时未使用 data_only 缓存值。 resolution：改用 data_only=true 读取缓存值，待回归验证。 owner：平台组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0208",
+      "query": "有没有关于无答案问题被编造答案的记录",
+      "relevant_doc_ids": [
+        "ticket::TKT-1003"
+      ],
+      "reference_answer": "工单编号：TKT-1003 标题：无答案问题被编造答案 description：用户询问不存在的配置项，系统返回了一段看似合理但实际错误的说明，误答率统计为 23%。 status：已解决 priority：P1 root_cause：生成模块没有证据分数阈值与拒答分支。 resolution：引入 0.16 证据分阈值与关键词覆盖率自检，误答率降至 9%。 owner：算法组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0209",
+      "query": "agent_orchestrator对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "code::agent_orchestrator.py"
+      ],
+      "reference_answer": "\"\"\"Agent 编排示意代码：Function Calling 工具循环与自检。\"\"\" TOOLS = [\"search_documents\", \"search_tickets\", \"search_codebase\"] NO_ANSWER_THRESHOLD = 0.16 MAX_STEPS = 6 def decompose(question: str) -> list[str]: \"\"\"把并列问题拆成子问题，单跳问题保持一步。\"\"\" parts = [p.strip() for p in question.split(\"；\") if p.strip()] re",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0210",
+      "query": "从知识库里查一下同义改写问法召回不到目标文档的具体结论",
+      "relevant_doc_ids": [
+        "ticket::TKT-1002"
+      ],
+      "reference_answer": "工单编号：TKT-1002 标题：同义改写问法召回不到目标文档 description：文档写的是接口响应延迟，用户问页面卡顿，纯向量检索 Top5 未命中目标文档。 status：已解决 priority：P2 root_cause：单一向量召回对字面无交集的中文表达敏感。 resolution：改造为 BM25 + 向量双路召回，RRF 融合后 Recall@5 提升至 89%。 owner：检索组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0211",
+      "query": "从知识库里查一下RAGAS 回归未拦住指标退化的具体结论",
+      "relevant_doc_ids": [
+        "ticket::TKT-1009"
+      ],
+      "reference_answer": "工单编号：TKT-1009 标题：RAGAS 回归未拦住指标退化 description：一次改动后 recall@5 下降 4 个点，但人工评审到第三轮才发现。 status：已解决 priority：P2 root_cause：缺少 baseline 自动对比。 resolution：评测流水线支持传入 baseline 报告，自动计算 regression_pass_rate。 owner：评测组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0212",
+      "query": "从知识库里查一下answer_relevancy的具体结论",
+      "relevant_doc_ids": [
+        "file::RAGAS_评测指标说明"
+      ],
+      "reference_answer": "# RAGAS 评测指标说明 ## 自动化流水线 每次代码或索引改动自动执行 46 项指标，覆盖检索、RAGAS 生成质量、Agent 行为、鲁棒性、工程性能与消融对比六大类。人工验证耗时由 3 小时压缩至 8 分钟，支撑 9 轮迭代。 ## 核心指标 - 检索类：Recall@1/3/5/10、Precision@5/10、MRR@10、MAP@10、NDCG@5/10、HitRate、上下文多样性。 - RAGAS 类：faithfulness（忠实度）、answer_relevancy（答案相关性）、context_precision（上下文精确率）、context_recall（上",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0213",
+      "query": "从知识库里查一下Bearer Token的具体结论",
+      "relevant_doc_ids": [
+        "file::接口鉴权与权限设计"
+      ],
+      "reference_answer": "# 接口鉴权与权限设计 ## 认证方式 所有写接口（/ingest、/evaluate）需要 Bearer Token；读接口默认开放，但支持按空间做文档级权限过滤。Function Calling 的工具调用继承调用者身份。 ## 角色 admin 可重建索引和运行评测；editor 可上传文档；viewer 只能检索和问答。权限过滤在召回阶段生效，避免越权内容进入重排和答案。 ## 审计 每次问答记录问题、工具调用链、引用文档与耗时；评测报告保留 baseline 对比结果，便于追踪改动影响。",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0214",
+      "query": "拒答原因对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::知识库运营FAQ"
+      ],
+      "reference_answer": "# 知识库运营 FAQ ## 如何新增文档 把 PDF、Word、Excel 或 Markdown 放入 data/documents 目录，调用 POST /ingest 重建索引。索引重建是原子替换，查询期间不需要停机。 ## 检索效果差怎么办 先确认问题里是否包含文档中的专有名词或编号；如果是同义改写，检查同义词表是否覆盖该表达。长文档问题可以补上章节标题。必要时把 CANDIDATE_K 从 30 调到 50。 ## 为什么回答是拒答 证据分低于 0.16 或关键词覆盖率低于 0.12 时会触发拒答。可以补充更具体的关键词，或确认文档是否真的收录在知识库中。 ## 工单和代码也",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0215",
+      "query": "Agentic_RAG_多跳问答方案中有哪些值得关注的内容",
+      "relevant_doc_ids": [
+        "file::Agentic_RAG_多跳问答方案"
+      ],
+      "reference_answer": "# Agentic RAG 多跳问答方案 ## 问题 传统单次检索对「A 系统的超时问题在哪个工单里处理过，对应文档给出的解决方案是什么」这类多跳问题无能为力：一次检索只能命中一个事实源，且答案需要跨代码库、工单、文档三类数据源拼接。 ## 流程 1. 问题拆解：把并列或追问式问题拆成最小独立子问题，单跳问题保持一步。 2. 多轮检索：每个子问题通过 Function Calling 选择工具。工具共三个：search_documents（研发文档）、search_tickets（历史工单与缺陷）、search_codebase（代码与配置）。 3. 结果自检：检查证据分数与关键词覆盖率；",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0216",
+      "query": "从知识库里查一下46 项指标的具体结论",
+      "relevant_doc_ids": [
+        "file::RAGAS_评测指标说明"
+      ],
+      "reference_answer": "# RAGAS 评测指标说明 ## 自动化流水线 每次代码或索引改动自动执行 46 项指标，覆盖检索、RAGAS 生成质量、Agent 行为、鲁棒性、工程性能与消融对比六大类。人工验证耗时由 3 小时压缩至 8 分钟，支撑 9 轮迭代。 ## 核心指标 - 检索类：Recall@1/3/5/10、Precision@5/10、MRR@10、MAP@10、NDCG@5/10、HitRate、上下文多样性。 - RAGAS 类：faithfulness（忠实度）、answer_relevancy（答案相关性）、context_precision（上下文精确率）、context_recall（上",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0217",
+      "query": "扫描版 PDF 解析为空 的说明是什么",
+      "relevant_doc_ids": [
+        "ticket::TKT-1006"
+      ],
+      "reference_answer": "工单编号：TKT-1006 标题：扫描版 PDF 解析为空 description：部分老版制度 PDF 是扫描件，pypdf 抽取不到文本层，索引里没有内容。 status：处理中 priority：P3 root_cause：源文件没有文本层。 resolution：评估接入 OCR 前置流程。 owner：平台组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0218",
+      "query": "拒答原因 的说明是什么",
+      "relevant_doc_ids": [
+        "file::知识库运营FAQ"
+      ],
+      "reference_answer": "# 知识库运营 FAQ ## 如何新增文档 把 PDF、Word、Excel 或 Markdown 放入 data/documents 目录，调用 POST /ingest 重建索引。索引重建是原子替换，查询期间不需要停机。 ## 检索效果差怎么办 先确认问题里是否包含文档中的专有名词或编号；如果是同义改写，检查同义词表是否覆盖该表达。长文档问题可以补上章节标题。必要时把 CANDIDATE_K 从 30 调到 50。 ## 为什么回答是拒答 证据分低于 0.16 或关键词覆盖率低于 0.12 时会触发拒答。可以补充更具体的关键词，或确认文档是否真的收录在知识库中。 ## 工单和代码也",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0219",
+      "query": "请解释外星语言机器翻译模块的评测指标，相关指标是多少",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0220",
+      "query": "关于评估的处理方案，缓存与性能优化里怎么说的",
+      "relevant_doc_ids": [
+        "file::缓存与性能优化"
+      ],
+      "reference_answer": "# 缓存与性能优化 ## 延迟分布 单机 QPS 45、P95 延迟 1.8 秒；纯检索 P95 低于 120 毫秒。主要耗时在重排与 Agent 多轮工具调用。 ## 优化手段 - BM25 倒排表与向量矩阵在进程启动时一次性构建，查询期只读。 - 同义词扩展结果使用 LRU 缓存，缓存 10 万条查询。 - 评测中的消融实验可以关闭，避免重复检索放大耗时。 - 稠密向量与交叉编码器按需加载，默认离线模式不依赖 GPU。 ## 容量规划 1200 份文档约 400 万字，切分后约 1.2 万块；内存占用主要来自 TF-IDF 词表与倒排索引，单机 4GB 内存可承载。",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0221",
+      "query": "帮我梳理一下知识库运营FAQ的关键要点",
+      "relevant_doc_ids": [
+        "file::知识库运营FAQ"
+      ],
+      "reference_answer": "# 知识库运营 FAQ ## 如何新增文档 把 PDF、Word、Excel 或 Markdown 放入 data/documents 目录，调用 POST /ingest 重建索引。索引重建是原子替换，查询期间不需要停机。 ## 检索效果差怎么办 先确认问题里是否包含文档中的专有名词或编号；如果是同义改写，检查同义词表是否覆盖该表达。长文档问题可以补上章节标题。必要时把 CANDIDATE_K 从 30 调到 50。 ## 为什么回答是拒答 证据分低于 0.16 或关键词覆盖率低于 0.12 时会触发拒答。可以补充更具体的关键词，或确认文档是否真的收录在知识库中。 ## 工单和代码也",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0222",
+      "query": "有没有关于接口鉴权与权限设计的记录",
+      "relevant_doc_ids": [
+        "file::接口鉴权与权限设计"
+      ],
+      "reference_answer": "# 接口鉴权与权限设计 ## 认证方式 所有写接口（/ingest、/evaluate）需要 Bearer Token；读接口默认开放，但支持按空间做文档级权限过滤。Function Calling 的工具调用继承调用者身份。 ## 角色 admin 可重建索引和运行评测；editor 可上传文档；viewer 只能检索和问答。权限过滤在召回阶段生效，避免越权内容进入重排和答案。 ## 审计 每次问答记录问题、工具调用链、引用文档与耗时；评测报告保留 baseline 对比结果，便于追踪改动影响。",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0223",
+      "query": "长文档章节问题召回错误对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "ticket::TKT-1008"
+      ],
+      "reference_answer": "工单编号：TKT-1008 标题：长文档章节问题召回错误 description：年度报告中的「评测体系」章节问题召回到了「年度概览」，章节标题没有进入切分块。 status：已解决 priority：P2 root_cause：切分时丢弃了标题上下文。 resolution：切分块文本前缀加入标题路径，长文档 Recall@5 提升明显。 owner：检索组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0224",
+      "query": "帮我梳理一下config的关键要点",
+      "relevant_doc_ids": [
+        "code::config.yaml"
+      ],
+      "reference_answer": "service: host: 0.0.0.0 port: 8000 workers: 1 retrieval: bm25_k1: 1.5 bm25_b: 0.75 rrf_k: 60 candidate_k: 30 top_k: 5 use_cross_encoder: false no_answer_threshold: 0.16 ingestion: chunk_size: 420 chunk_overlap: 70 max_chunks_per_doc: 120 evaluation: metric_count: 46 with",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0225",
+      "query": "请解释外星语言机器翻译模块的评测指标，配置怎么写",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0226",
+      "query": "有没有关于Docker 部署后健康检查失败的记录",
+      "relevant_doc_ids": [
+        "ticket::TKT-1007"
+      ],
+      "reference_answer": "工单编号：TKT-1007 标题：Docker 部署后健康检查失败 description：容器启动后 /health 返回 503，索引目录未挂载导致检索器为空。 status：已解决 priority：P1 root_cause：compose 文件缺少 data 目录 volume。 resolution：挂载 ./data:/app/data，启动时自动重建索引。 owner：运维组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0227",
+      "query": "请介绍一下RAGAS_评测指标说明",
+      "relevant_doc_ids": [
+        "file::RAGAS_评测指标说明"
+      ],
+      "reference_answer": "# RAGAS 评测指标说明 ## 自动化流水线 每次代码或索引改动自动执行 46 项指标，覆盖检索、RAGAS 生成质量、Agent 行为、鲁棒性、工程性能与消融对比六大类。人工验证耗时由 3 小时压缩至 8 分钟，支撑 9 轮迭代。 ## 核心指标 - 检索类：Recall@1/3/5/10、Precision@5/10、MRR@10、MAP@10、NDCG@5/10、HitRate、上下文多样性。 - RAGAS 类：faithfulness（忠实度）、answer_relevancy（答案相关性）、context_precision（上下文精确率）、context_recall（上",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0228",
+      "query": "混合检索架构设计的结论是什么，以及知识库运营FAQ有哪些关键点",
+      "relevant_doc_ids": [
+        "file::混合检索架构设计",
+        "file::知识库运营FAQ"
+      ],
+      "reference_answer": "# 混合检索架构设计 ## 背景与目标 单一向量召回在长文档和同义改写场景存在漏召：长文档被切块后语义被稀释，用户用「页面卡顿」提问而文档写的是「接口响应延迟」时，稠密向量相似度不足。改造目标是在不增加过多延迟的前提下提升召回率与无答案场景的拒答准确率。 ## 双路召回 - BM25 路：Okapi BM25，k1=1.5，b=0.75，负责精确关键词、 # 知识库运营 FAQ ## 如何新增文档 把 PDF、Word、Excel 或 Markdown 放入 data/documents 目录，调用 POST /ingest 重建索引。索引重建是原子替换，查询期间不需要停机。 ## 检索效果差怎么办 先确认问题里是否包含文档中的专有名词或编号；如果是同义改写，检查同义词表是否覆盖该表达。长文档问题可以补上",
+      "category": "multi_hop",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0229",
+      "query": "关于缺陷的处理方案，检索页面卡顿，接口响应延迟超过 3 秒里怎么说的",
+      "relevant_doc_ids": [
+        "ticket::TKT-1001"
+      ],
+      "reference_answer": "工单编号：TKT-1001 标题：检索页面卡顿，接口响应延迟超过 3 秒 description：用户在知识库首页搜索时页面卡顿，/search 接口 P95 响应延迟从 300ms 升到 3.2s，复现于长文档批量导入后的第二天。 status：已解决 priority：P1 root_cause：向量召回候选池过大且未做重排，单次查询返回 200 条候选项。 resolution：把 CANDIDATE_K 收敛到 30 并接入重排模型，延迟回落到 1.8s。 owner：检索组",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0230",
+      "query": "Docker 部署后健康检查失败中有哪些值得关注的内容",
+      "relevant_doc_ids": [
+        "ticket::TKT-1007"
+      ],
+      "reference_answer": "工单编号：TKT-1007 标题：Docker 部署后健康检查失败 description：容器启动后 /health 返回 503，索引目录未挂载导致检索器为空。 status：已解决 priority：P1 root_cause：compose 文件缺少 data 目录 volume。 resolution：挂载 ./data:/app/data，启动时自动重建索引。 owner：运维组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0231",
+      "query": "审计记录 的说明是什么",
+      "relevant_doc_ids": [
+        "file::接口鉴权与权限设计"
+      ],
+      "reference_answer": "# 接口鉴权与权限设计 ## 认证方式 所有写接口（/ingest、/evaluate）需要 Bearer Token；读接口默认开放，但支持按空间做文档级权限过滤。Function Calling 的工具调用继承调用者身份。 ## 角色 admin 可重建索引和运行评测；editor 可上传文档；viewer 只能检索和问答。权限过滤在召回阶段生效，避免越权内容进入重排和答案。 ## 审计 每次问答记录问题、工具调用链、引用文档与耗时；评测报告保留 baseline 对比结果，便于追踪改动影响。",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0232",
+      "query": "文档级权限过滤 的说明是什么",
+      "relevant_doc_ids": [
+        "file::接口鉴权与权限设计"
+      ],
+      "reference_answer": "# 接口鉴权与权限设计 ## 认证方式 所有写接口（/ingest、/evaluate）需要 Bearer Token；读接口默认开放，但支持按空间做文档级权限过滤。Function Calling 的工具调用继承调用者身份。 ## 角色 admin 可重建索引和运行评测；editor 可上传文档；viewer 只能检索和问答。权限过滤在召回阶段生效，避免越权内容进入重排和答案。 ## 审计 每次问答记录问题、工具调用链、引用文档与耗时；评测报告保留 baseline 对比结果，便于追踪改动影响。",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0233",
+      "query": "关于知识库的处理方案，长文档章节问题召回错误里怎么说的",
+      "relevant_doc_ids": [
+        "ticket::TKT-1008"
+      ],
+      "reference_answer": "工单编号：TKT-1008 标题：长文档章节问题召回错误 description：年度报告中的「评测体系」章节问题召回到了「年度概览」，章节标题没有进入切分块。 status：已解决 priority：P2 root_cause：切分时丢弃了标题上下文。 resolution：切分块文本前缀加入标题路径，长文档 Recall@5 提升明显。 owner：检索组",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0234",
+      "query": "QPS 45对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::FastAPI_服务部署手册"
+      ],
+      "reference_answer": "# FastAPI 服务部署手册 ## 接口 - GET /health：健康检查与索引状态。 - GET /stats：索引规模、检索路配置、重排器信息。 - POST /ingest：重新解析 data 目录并重建索引。 - POST /search：双路召回 + RRF + 重排，返回带分数的候选块。 - POST /ask：Agentic RAG 问答，返回答案、引用与每一步工具调用。 - POST /evaluate：执行 46 项指标评测并落盘报告。 ## 部署 Dockerfile 基于 python:3.11-slim，requirements.txt 安装依赖，uvico",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0235",
+      "query": "46 项指标对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::RAGAS_评测指标说明"
+      ],
+      "reference_answer": "# RAGAS 评测指标说明 ## 自动化流水线 每次代码或索引改动自动执行 46 项指标，覆盖检索、RAGAS 生成质量、Agent 行为、鲁棒性、工程性能与消融对比六大类。人工验证耗时由 3 小时压缩至 8 分钟，支撑 9 轮迭代。 ## 核心指标 - 检索类：Recall@1/3/5/10、Precision@5/10、MRR@10、MAP@10、NDCG@5/10、HitRate、上下文多样性。 - RAGAS 类：faithfulness（忠实度）、answer_relevancy（答案相关性）、context_precision（上下文精确率）、context_recall（上",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0236",
+      "query": "answer_relevancy 的说明是什么",
+      "relevant_doc_ids": [
+        "file::RAGAS_评测指标说明"
+      ],
+      "reference_answer": "# RAGAS 评测指标说明 ## 自动化流水线 每次代码或索引改动自动执行 46 项指标，覆盖检索、RAGAS 生成质量、Agent 行为、鲁棒性、工程性能与消融对比六大类。人工验证耗时由 3 小时压缩至 8 分钟，支撑 9 轮迭代。 ## 核心指标 - 检索类：Recall@1/3/5/10、Precision@5/10、MRR@10、MAP@10、NDCG@5/10、HitRate、上下文多样性。 - RAGAS 类：faithfulness（忠实度）、answer_relevancy（答案相关性）、context_precision（上下文精确率）、context_recall（上",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0237",
+      "query": "无答案问题被编造答案 的说明是什么",
+      "relevant_doc_ids": [
+        "ticket::TKT-1003"
+      ],
+      "reference_answer": "工单编号：TKT-1003 标题：无答案问题被编造答案 description：用户询问不存在的配置项，系统返回了一段看似合理但实际错误的说明，误答率统计为 23%。 status：已解决 priority：P1 root_cause：生成模块没有证据分数阈值与拒答分支。 resolution：引入 0.16 证据分阈值与关键词覆盖率自检，误答率降至 9%。 owner：算法组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0238",
+      "query": "回归判定对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::RAGAS_评测指标说明"
+      ],
+      "reference_answer": "# RAGAS 评测指标说明 ## 自动化流水线 每次代码或索引改动自动执行 46 项指标，覆盖检索、RAGAS 生成质量、Agent 行为、鲁棒性、工程性能与消融对比六大类。人工验证耗时由 3 小时压缩至 8 分钟，支撑 9 轮迭代。 ## 核心指标 - 检索类：Recall@1/3/5/10、Precision@5/10、MRR@10、MAP@10、NDCG@5/10、HitRate、上下文多样性。 - RAGAS 类：faithfulness（忠实度）、answer_relevancy（答案相关性）、context_precision（上下文精确率）、context_recall（上",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0239",
+      "query": "RAGAS_评测指标说明的结论是什么，以及接口鉴权与权限设计有哪些关键点",
+      "relevant_doc_ids": [
+        "file::RAGAS_评测指标说明",
+        "file::接口鉴权与权限设计"
+      ],
+      "reference_answer": "# RAGAS 评测指标说明 ## 自动化流水线 每次代码或索引改动自动执行 46 项指标，覆盖检索、RAGAS 生成质量、Agent 行为、鲁棒性、工程性能与消融对比六大类。人工验证耗时由 3 小时压缩至 8 分钟，支撑 9 轮迭代。 ## 核心指标 - 检索类：Recall@1/3/5/10、Precision@5/10、MRR@10、MAP@10、 # 接口鉴权与权限设计 ## 认证方式 所有写接口（/ingest、/evaluate）需要 Bearer Token；读接口默认开放，但支持按空间做文档级权限过滤。Function Calling 的工具调用继承调用者身份。 ## 角色 admin 可重建索引和运行评测；editor 可上传文档；viewer 只能检索和问答。权限过滤在召回阶段生效，避",
+      "category": "multi_hop",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0240",
+      "query": "Excel 文档导入后表格内容丢失的结论是什么，以及扫描版 PDF 解析为空有哪些关键点",
+      "relevant_doc_ids": [
+        "ticket::TKT-1005",
+        "ticket::TKT-1006"
+      ],
+      "reference_answer": "工单编号：TKT-1005 标题：Excel 文档导入后表格内容丢失 description：导入带公式的 Excel 后，评测表内容为空，检索不到指标数值。 status：处理中 priority：P2 root_cause：openpyxl 读取公式单元格时未使用 data_only 缓存值。 resolution：改用 data_only=true 读 工单编号：TKT-1006 标题：扫描版 PDF 解析为空 description：部分老版制度 PDF 是扫描件，pypdf 抽取不到文本层，索引里没有内容。 status：处理中 priority：P3 root_cause：源文件没有文本层。 resolution：评估接入 OCR 前置流程。 owner：平台组",
+      "category": "multi_hop",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0241",
+      "query": "Docker 部署后健康检查失败的处理结论是什么",
+      "relevant_doc_ids": [
+        "ticket::TKT-1007"
+      ],
+      "reference_answer": "工单编号：TKT-1007 标题：Docker 部署后健康检查失败 description：容器启动后 /health 返回 503，索引目录未挂载导致检索器为空。 status：已解决 priority：P1 root_cause：compose 文件缺少 data 目录 volume。 resolution：挂载 ./data:/app/data，启动时自动重建索引。 owner：运维组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0242",
+      "query": "关于查全率的处理方案，RAGAS_评测指标说明里怎么说的",
+      "relevant_doc_ids": [
+        "file::RAGAS_评测指标说明"
+      ],
+      "reference_answer": "# RAGAS 评测指标说明 ## 自动化流水线 每次代码或索引改动自动执行 46 项指标，覆盖检索、RAGAS 生成质量、Agent 行为、鲁棒性、工程性能与消融对比六大类。人工验证耗时由 3 小时压缩至 8 分钟，支撑 9 轮迭代。 ## 核心指标 - 检索类：Recall@1/3/5/10、Precision@5/10、MRR@10、MAP@10、NDCG@5/10、HitRate、上下文多样性。 - RAGAS 类：faithfulness（忠实度）、answer_relevancy（答案相关性）、context_precision（上下文精确率）、context_recall（上",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0243",
+      "query": "多跳正确率对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::Agentic_RAG_多跳问答方案"
+      ],
+      "reference_answer": "# Agentic RAG 多跳问答方案 ## 问题 传统单次检索对「A 系统的超时问题在哪个工单里处理过，对应文档给出的解决方案是什么」这类多跳问题无能为力：一次检索只能命中一个事实源，且答案需要跨代码库、工单、文档三类数据源拼接。 ## 流程 1. 问题拆解：把并列或追问式问题拆成最小独立子问题，单跳问题保持一步。 2. 多轮检索：每个子问题通过 Function Calling 选择工具。工具共三个：search_documents（研发文档）、search_tickets（历史工单与缺陷）、search_codebase（代码与配置）。 3. 结果自检：检查证据分数与关键词覆盖率；",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0244",
+      "query": "Docker 部署后健康检查失败对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "ticket::TKT-1007"
+      ],
+      "reference_answer": "工单编号：TKT-1007 标题：Docker 部署后健康检查失败 description：容器启动后 /health 返回 503，索引目录未挂载导致检索器为空。 status：已解决 priority：P1 root_cause：compose 文件缺少 data 目录 volume。 resolution：挂载 ./data:/app/data，启动时自动重建索引。 owner：运维组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0245",
+      "query": "多跳正确率 的说明是什么",
+      "relevant_doc_ids": [
+        "file::Agentic_RAG_多跳问答方案"
+      ],
+      "reference_answer": "# Agentic RAG 多跳问答方案 ## 问题 传统单次检索对「A 系统的超时问题在哪个工单里处理过，对应文档给出的解决方案是什么」这类多跳问题无能为力：一次检索只能命中一个事实源，且答案需要跨代码库、工单、文档三类数据源拼接。 ## 流程 1. 问题拆解：把并列或追问式问题拆成最小独立子问题，单跳问题保持一步。 2. 多轮检索：每个子问题通过 Function Calling 选择工具。工具共三个：search_documents（研发文档）、search_tickets（历史工单与缺陷）、search_codebase（代码与配置）。 3. 结果自检：检查证据分数与关键词覆盖率；",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0246",
+      "query": "延迟分布对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::缓存与性能优化"
+      ],
+      "reference_answer": "# 缓存与性能优化 ## 延迟分布 单机 QPS 45、P95 延迟 1.8 秒；纯检索 P95 低于 120 毫秒。主要耗时在重排与 Agent 多轮工具调用。 ## 优化手段 - BM25 倒排表与向量矩阵在进程启动时一次性构建，查询期只读。 - 同义词扩展结果使用 LRU 缓存，缓存 10 万条查询。 - 评测中的消融实验可以关闭，避免重复检索放大耗时。 - 稠密向量与交叉编码器按需加载，默认离线模式不依赖 GPU。 ## 容量规划 1200 份文档约 400 万字，切分后约 1.2 万块；内存占用主要来自 TF-IDF 词表与倒排索引，单机 4GB 内存可承载。",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0247",
+      "query": "从知识库里查一下拒答原因的具体结论",
+      "relevant_doc_ids": [
+        "file::知识库运营FAQ"
+      ],
+      "reference_answer": "# 知识库运营 FAQ ## 如何新增文档 把 PDF、Word、Excel 或 Markdown 放入 data/documents 目录，调用 POST /ingest 重建索引。索引重建是原子替换，查询期间不需要停机。 ## 检索效果差怎么办 先确认问题里是否包含文档中的专有名词或编号；如果是同义改写，检查同义词表是否覆盖该表达。长文档问题可以补上章节标题。必要时把 CANDIDATE_K 从 30 调到 50。 ## 为什么回答是拒答 证据分低于 0.16 或关键词覆盖率低于 0.12 时会触发拒答。可以补充更具体的关键词，或确认文档是否真的收录在知识库中。 ## 工单和代码也",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0248",
+      "query": "关于排序的处理方案，retrieval_service里怎么说的",
+      "relevant_doc_ids": [
+        "code::retrieval_service.py"
+      ],
+      "reference_answer": "\"\"\"检索服务示意代码：双路召回 + RRF 融合 + 重排。\"\"\" from dataclasses import dataclass @dataclass class RetrievalConfig: bm25_k1: float = 1.5 bm25_b: float = 0.75 rrf_k: int = 60 candidate_k: int = 30 top_k: int = 5 use_cross_encoder: bool = False def rrf_fuse(rank_lists: list[list[str]],",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0249",
+      "query": "问题拆解 的说明是什么",
+      "relevant_doc_ids": [
+        "file::Agentic_RAG_多跳问答方案"
+      ],
+      "reference_answer": "# Agentic RAG 多跳问答方案 ## 问题 传统单次检索对「A 系统的超时问题在哪个工单里处理过，对应文档给出的解决方案是什么」这类多跳问题无能为力：一次检索只能命中一个事实源，且答案需要跨代码库、工单、文档三类数据源拼接。 ## 流程 1. 问题拆解：把并列或追问式问题拆成最小独立子问题，单跳问题保持一步。 2. 多轮检索：每个子问题通过 Function Calling 选择工具。工具共三个：search_documents（研发文档）、search_tickets（历史工单与缺陷）、search_codebase（代码与配置）。 3. 结果自检：检查证据分数与关键词覆盖率；",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0250",
+      "query": "公司 2035 年的 Mars colony 排期如何，配置怎么写",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0251",
+      "query": "内部区块链钱包的私钥轮换规范在哪里，相关指标是多少",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0252",
+      "query": "有没有关于研发效能年度报告_长文档的记录",
+      "relevant_doc_ids": [
+        "file::研发效能年度报告_长文档"
+      ],
+      "reference_answer": "# 研发效能年度报告（长文档样例） ## 一、年度概览 本年度研发中心共交付 142 个需求，平均交付周期 6.4 天，较上年缩短 18%。自动化测试覆盖率由 61% 提升至 84%。知识库累计接入 1200 份文档，约 400 万字。 ## 二、检索平台建设 ### 2.1 召回改造 单一向量召回在长文档与同义改写场景漏召明显。全年完成 BM25 与向量双路召回改造，使用 RRF 融合，k 取 60，候选池 30 条。Recall@5 从 71% 提升到 89%。 ### 2.2 重排模型 接入 bge-reranker-base 交叉编码器；CPU 环境下使用多特征重排降级方案。重排",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0253",
+      "query": "retrieval_service中有哪些值得关注的内容",
+      "relevant_doc_ids": [
+        "code::retrieval_service.py"
+      ],
+      "reference_answer": "\"\"\"检索服务示意代码：双路召回 + RRF 融合 + 重排。\"\"\" from dataclasses import dataclass @dataclass class RetrievalConfig: bm25_k1: float = 1.5 bm25_b: float = 0.75 rrf_k: int = 60 candidate_k: int = 30 top_k: int = 5 use_cross_encoder: bool = False def rrf_fuse(rank_lists: list[list[str]],",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0254",
+      "query": "Docker 部署对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::FastAPI_服务部署手册"
+      ],
+      "reference_answer": "# FastAPI 服务部署手册 ## 接口 - GET /health：健康检查与索引状态。 - GET /stats：索引规模、检索路配置、重排器信息。 - POST /ingest：重新解析 data 目录并重建索引。 - POST /search：双路召回 + RRF + 重排，返回带分数的候选块。 - POST /ask：Agentic RAG 问答，返回答案、引用与每一步工具调用。 - POST /evaluate：执行 46 项指标评测并落盘报告。 ## 部署 Dockerfile 基于 python:3.11-slim，requirements.txt 安装依赖，uvico",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0255",
+      "query": "从知识库里查一下问题与不足的具体结论",
+      "relevant_doc_ids": [
+        "file::研发效能年度报告_长文档"
+      ],
+      "reference_answer": "# 研发效能年度报告（长文档样例） ## 一、年度概览 本年度研发中心共交付 142 个需求，平均交付周期 6.4 天，较上年缩短 18%。自动化测试覆盖率由 61% 提升至 84%。知识库累计接入 1200 份文档，约 400 万字。 ## 二、检索平台建设 ### 2.1 召回改造 单一向量召回在长文档与同义改写场景漏召明显。全年完成 BM25 与向量双路召回改造，使用 RRF 融合，k 取 60，候选池 30 条。Recall@5 从 71% 提升到 89%。 ### 2.2 重排模型 接入 bge-reranker-base 交叉编码器；CPU 环境下使用多特征重排降级方案。重排",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0256",
+      "query": "请介绍一下retrieval_service",
+      "relevant_doc_ids": [
+        "code::retrieval_service.py"
+      ],
+      "reference_answer": "\"\"\"检索服务示意代码：双路召回 + RRF 融合 + 重排。\"\"\" from dataclasses import dataclass @dataclass class RetrievalConfig: bm25_k1: float = 1.5 bm25_b: float = 0.75 rrf_k: int = 60 candidate_k: int = 30 top_k: int = 5 use_cross_encoder: bool = False def rrf_fuse(rank_lists: list[list[str]],",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0257",
+      "query": "RAGAS 回归未拦住指标退化中有哪些值得关注的内容",
+      "relevant_doc_ids": [
+        "ticket::TKT-1009"
+      ],
+      "reference_answer": "工单编号：TKT-1009 标题：RAGAS 回归未拦住指标退化 description：一次改动后 recall@5 下降 4 个点，但人工评审到第三轮才发现。 status：已解决 priority：P2 root_cause：缺少 baseline 自动对比。 resolution：评测流水线支持传入 baseline 报告，自动计算 regression_pass_rate。 owner：评测组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0258",
+      "query": "下一年规划对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::研发效能年度报告_长文档"
+      ],
+      "reference_answer": "# 研发效能年度报告（长文档样例） ## 一、年度概览 本年度研发中心共交付 142 个需求，平均交付周期 6.4 天，较上年缩短 18%。自动化测试覆盖率由 61% 提升至 84%。知识库累计接入 1200 份文档，约 400 万字。 ## 二、检索平台建设 ### 2.1 召回改造 单一向量召回在长文档与同义改写场景漏召明显。全年完成 BM25 与向量双路召回改造，使用 RRF 融合，k 取 60，候选池 30 条。Recall@5 从 71% 提升到 89%。 ### 2.2 重排模型 接入 bge-reranker-base 交叉编码器；CPU 环境下使用多特征重排降级方案。重排",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0259",
+      "query": "请给出不存在的配置参数 quantum_cache_size 的默认值，相关指标是多少",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0260",
+      "query": "Bearer Token对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::接口鉴权与权限设计"
+      ],
+      "reference_answer": "# 接口鉴权与权限设计 ## 认证方式 所有写接口（/ingest、/evaluate）需要 Bearer Token；读接口默认开放，但支持按空间做文档级权限过滤。Function Calling 的工具调用继承调用者身份。 ## 角色 admin 可重建索引和运行评测；editor 可上传文档；viewer 只能检索和问答。权限过滤在召回阶段生效，避免越权内容进入重排和答案。 ## 审计 每次问答记录问题、工具调用链、引用文档与耗时；评测报告保留 baseline 对比结果，便于追踪改动影响。",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0261",
+      "query": "关于搜索的处理方案，retrieval_service里怎么说的",
+      "relevant_doc_ids": [
+        "code::retrieval_service.py"
+      ],
+      "reference_answer": "\"\"\"检索服务示意代码：双路召回 + RRF 融合 + 重排。\"\"\" from dataclasses import dataclass @dataclass class RetrievalConfig: bm25_k1: float = 1.5 bm25_b: float = 0.75 rrf_k: int = 60 candidate_k: int = 30 top_k: int = 5 use_cross_encoder: bool = False def rrf_fuse(rank_lists: list[list[str]],",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0262",
+      "query": "容量规划 的说明是什么",
+      "relevant_doc_ids": [
+        "file::缓存与性能优化"
+      ],
+      "reference_answer": "# 缓存与性能优化 ## 延迟分布 单机 QPS 45、P95 延迟 1.8 秒；纯检索 P95 低于 120 毫秒。主要耗时在重排与 Agent 多轮工具调用。 ## 优化手段 - BM25 倒排表与向量矩阵在进程启动时一次性构建，查询期只读。 - 同义词扩展结果使用 LRU 缓存，缓存 10 万条查询。 - 评测中的消融实验可以关闭，避免重复检索放大耗时。 - 稠密向量与交叉编码器按需加载，默认离线模式不依赖 GPU。 ## 容量规划 1200 份文档约 400 万字，切分后约 1.2 万块；内存占用主要来自 TF-IDF 词表与倒排索引，单机 4GB 内存可承载。",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0263",
+      "query": "人工验证耗时对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::RAGAS_评测指标说明"
+      ],
+      "reference_answer": "# RAGAS 评测指标说明 ## 自动化流水线 每次代码或索引改动自动执行 46 项指标，覆盖检索、RAGAS 生成质量、Agent 行为、鲁棒性、工程性能与消融对比六大类。人工验证耗时由 3 小时压缩至 8 分钟，支撑 9 轮迭代。 ## 核心指标 - 检索类：Recall@1/3/5/10、Precision@5/10、MRR@10、MAP@10、NDCG@5/10、HitRate、上下文多样性。 - RAGAS 类：faithfulness（忠实度）、answer_relevancy（答案相关性）、context_precision（上下文精确率）、context_recall（上",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0264",
+      "query": "关于搜索的处理方案，RAGAS_评测指标说明里怎么说的",
+      "relevant_doc_ids": [
+        "file::RAGAS_评测指标说明"
+      ],
+      "reference_answer": "# RAGAS 评测指标说明 ## 自动化流水线 每次代码或索引改动自动执行 46 项指标，覆盖检索、RAGAS 生成质量、Agent 行为、鲁棒性、工程性能与消融对比六大类。人工验证耗时由 3 小时压缩至 8 分钟，支撑 9 轮迭代。 ## 核心指标 - 检索类：Recall@1/3/5/10、Precision@5/10、MRR@10、MAP@10、NDCG@5/10、HitRate、上下文多样性。 - RAGAS 类：faithfulness（忠实度）、answer_relevancy（答案相关性）、context_precision（上下文精确率）、context_recall（上",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0265",
+      "query": "从知识库里查一下回归判定的具体结论",
+      "relevant_doc_ids": [
+        "file::RAGAS_评测指标说明"
+      ],
+      "reference_answer": "# RAGAS 评测指标说明 ## 自动化流水线 每次代码或索引改动自动执行 46 项指标，覆盖检索、RAGAS 生成质量、Agent 行为、鲁棒性、工程性能与消融对比六大类。人工验证耗时由 3 小时压缩至 8 分钟，支撑 9 轮迭代。 ## 核心指标 - 检索类：Recall@1/3/5/10、Precision@5/10、MRR@10、MAP@10、NDCG@5/10、HitRate、上下文多样性。 - RAGAS 类：faithfulness（忠实度）、answer_relevancy（答案相关性）、context_precision（上下文精确率）、context_recall（上",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0266",
+      "query": "从知识库里查一下Recall@5 提升的具体结论",
+      "relevant_doc_ids": [
+        "file::混合检索架构设计"
+      ],
+      "reference_answer": "# 混合检索架构设计 ## 背景与目标 单一向量召回在长文档和同义改写场景存在漏召：长文档被切块后语义被稀释，用户用「页面卡顿」提问而文档写的是「接口响应延迟」时，稠密向量相似度不足。改造目标是在不增加过多延迟的前提下提升召回率与无答案场景的拒答准确率。 ## 双路召回 - BM25 路：Okapi BM25，k1=1.5，b=0.75，负责精确关键词、编号、错误码、专有名词的命中。 - 向量路：默认使用 TF-IDF 稀疏向量加同义词扩展，可选切换 sentence-transformers 稠密向量（BGE-small-zh）。向量路负责语义近似与同义改写。 - 中文分词采用单字加二元",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0267",
+      "query": "多轮检索 的说明是什么",
+      "relevant_doc_ids": [
+        "file::Agentic_RAG_多跳问答方案"
+      ],
+      "reference_answer": "# Agentic RAG 多跳问答方案 ## 问题 传统单次检索对「A 系统的超时问题在哪个工单里处理过，对应文档给出的解决方案是什么」这类多跳问题无能为力：一次检索只能命中一个事实源，且答案需要跨代码库、工单、文档三类数据源拼接。 ## 流程 1. 问题拆解：把并列或追问式问题拆成最小独立子问题，单跳问题保持一步。 2. 多轮检索：每个子问题通过 Function Calling 选择工具。工具共三个：search_documents（研发文档）、search_tickets（历史工单与缺陷）、search_codebase（代码与配置）。 3. 结果自检：检查证据分数与关键词覆盖率；",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0268",
+      "query": "有没有关于同义改写问法召回不到目标文档的记录",
+      "relevant_doc_ids": [
+        "ticket::TKT-1002"
+      ],
+      "reference_answer": "工单编号：TKT-1002 标题：同义改写问法召回不到目标文档 description：文档写的是接口响应延迟，用户问页面卡顿，纯向量检索 Top5 未命中目标文档。 status：已解决 priority：P2 root_cause：单一向量召回对字面无交集的中文表达敏感。 resolution：改造为 BM25 + 向量双路召回，RRF 融合后 Recall@5 提升至 89%。 owner：检索组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0269",
+      "query": "请介绍一下config",
+      "relevant_doc_ids": [
+        "code::config.yaml"
+      ],
+      "reference_answer": "service: host: 0.0.0.0 port: 8000 workers: 1 retrieval: bm25_k1: 1.5 bm25_b: 0.75 rrf_k: 60 candidate_k: 30 top_k: 5 use_cross_encoder: false no_answer_threshold: 0.16 ingestion: chunk_size: 420 chunk_overlap: 70 max_chunks_per_doc: 120 evaluation: metric_count: 46 with",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0270",
+      "query": "历史上关于处理中的工单有哪些",
+      "relevant_doc_ids": [
+        "ticket::TKT-1005"
+      ],
+      "reference_answer": "工单编号：TKT-1005 标题：Excel 文档导入后表格内容丢失 description：导入带公式的 Excel 后，评测表内容为空，检索不到指标数值。 status：处理中 priority：P2 root_cause：openpyxl 读取公式单元格时未使用 data_only 缓存值。 resolution：改用 data_only=true 读取缓存值，待回归验证。 owner：平台组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0271",
+      "query": "从知识库里查一下长文档章节问题召回错误的具体结论",
+      "relevant_doc_ids": [
+        "ticket::TKT-1008"
+      ],
+      "reference_answer": "工单编号：TKT-1008 标题：长文档章节问题召回错误 description：年度报告中的「评测体系」章节问题召回到了「年度概览」，章节标题没有进入切分块。 status：已解决 priority：P2 root_cause：切分时丢弃了标题上下文。 resolution：切分块文本前缀加入标题路径，长文档 Recall@5 提升明显。 owner：检索组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0272",
+      "query": "请解释外星语言机器翻译模块的评测指标，文档在哪里",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0273",
+      "query": "量子色动力学在知识库里的部署方案是什么，相关指标是多少",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0274",
+      "query": "稠密向量按需加载对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::缓存与性能优化"
+      ],
+      "reference_answer": "# 缓存与性能优化 ## 延迟分布 单机 QPS 45、P95 延迟 1.8 秒；纯检索 P95 低于 120 毫秒。主要耗时在重排与 Agent 多轮工具调用。 ## 优化手段 - BM25 倒排表与向量矩阵在进程启动时一次性构建，查询期只读。 - 同义词扩展结果使用 LRU 缓存，缓存 10 万条查询。 - 评测中的消融实验可以关闭，避免重复检索放大耗时。 - 稠密向量与交叉编码器按需加载，默认离线模式不依赖 GPU。 ## 容量规划 1200 份文档约 400 万字，切分后约 1.2 万块；内存占用主要来自 TF-IDF 词表与倒排索引，单机 4GB 内存可承载。",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0275",
+      "query": "有没有关于RAGAS 回归未拦住指标退化的记录",
+      "relevant_doc_ids": [
+        "ticket::TKT-1009"
+      ],
+      "reference_answer": "工单编号：TKT-1009 标题：RAGAS 回归未拦住指标退化 description：一次改动后 recall@5 下降 4 个点，但人工评审到第三轮才发现。 status：已解决 priority：P2 root_cause：缺少 baseline 自动对比。 resolution：评测流水线支持传入 baseline 报告，自动计算 regression_pass_rate。 owner：评测组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0276",
+      "query": "请介绍一下检索页面卡顿，接口响应延迟超过 3 秒",
+      "relevant_doc_ids": [
+        "ticket::TKT-1001"
+      ],
+      "reference_answer": "工单编号：TKT-1001 标题：检索页面卡顿，接口响应延迟超过 3 秒 description：用户在知识库首页搜索时页面卡顿，/search 接口 P95 响应延迟从 300ms 升到 3.2s，复现于长文档批量导入后的第二天。 status：已解决 priority：P1 root_cause：向量召回候选池过大且未做重排，单次查询返回 200 条候选项。 resolution：把 CANDIDATE_K 收敛到 30 并接入重排模型，延迟回落到 1.8s。 owner：检索组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0277",
+      "query": "请介绍一下Agentic_RAG_多跳问答方案",
+      "relevant_doc_ids": [
+        "file::Agentic_RAG_多跳问答方案"
+      ],
+      "reference_answer": "# Agentic RAG 多跳问答方案 ## 问题 传统单次检索对「A 系统的超时问题在哪个工单里处理过，对应文档给出的解决方案是什么」这类多跳问题无能为力：一次检索只能命中一个事实源，且答案需要跨代码库、工单、文档三类数据源拼接。 ## 流程 1. 问题拆解：把并列或追问式问题拆成最小独立子问题，单跳问题保持一步。 2. 多轮检索：每个子问题通过 Function Calling 选择工具。工具共三个：search_documents（研发文档）、search_tickets（历史工单与缺陷）、search_codebase（代码与配置）。 3. 结果自检：检查证据分数与关键词覆盖率；",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0278",
+      "query": "关于搜索的处理方案，同义改写问法召回不到目标文档里怎么说的",
+      "relevant_doc_ids": [
+        "ticket::TKT-1002"
+      ],
+      "reference_answer": "工单编号：TKT-1002 标题：同义改写问法召回不到目标文档 description：文档写的是接口响应延迟，用户问页面卡顿，纯向量检索 Top5 未命中目标文档。 status：已解决 priority：P2 root_cause：单一向量召回对字面无交集的中文表达敏感。 resolution：改造为 BM25 + 向量双路召回，RRF 融合后 Recall@5 提升至 89%。 owner：检索组",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0279",
+      "query": "从知识库里查一下PDF Word Excel 解析的具体结论",
+      "relevant_doc_ids": [
+        "file::文档解析与切分规范"
+      ],
+      "reference_answer": "# 文档解析与切分规范 ## 支持格式 PDF 使用 pypdf 逐页抽取文本；Word 使用 python-docx 抽取段落与表格；Excel 使用 openpyxl 逐工作表读取，表头与单元格拼成「列=值」形式；Markdown 与纯文本直接读取；工单来自 JSON；代码与 YAML 配置来自代码目录。 ## 切分策略 按标题与段落切分，每个切分块约 420 字符，块间重叠 70 字符。标题作为块的前缀写入文本，解决长文档脱离上下文后难以召回的问题。单文档最多 120 块，避免超大文件拖垮索引。 ## 质量检查 切分块长度建议在 40 到 672 字符之间；过短的碎片需要合并。解析",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0280",
+      "query": "从知识库里查一下QPS 45的具体结论",
+      "relevant_doc_ids": [
+        "file::FastAPI_服务部署手册"
+      ],
+      "reference_answer": "# FastAPI 服务部署手册 ## 接口 - GET /health：健康检查与索引状态。 - GET /stats：索引规模、检索路配置、重排器信息。 - POST /ingest：重新解析 data 目录并重建索引。 - POST /search：双路召回 + RRF + 重排，返回带分数的候选块。 - POST /ask：Agentic RAG 问答，返回答案、引用与每一步工具调用。 - POST /evaluate：执行 46 项指标评测并落盘报告。 ## 部署 Dockerfile 基于 python:3.11-slim，requirements.txt 安装依赖，uvico",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0281",
+      "query": "agent_orchestrator中有哪些值得关注的内容",
+      "relevant_doc_ids": [
+        "code::agent_orchestrator.py"
+      ],
+      "reference_answer": "\"\"\"Agent 编排示意代码：Function Calling 工具循环与自检。\"\"\" TOOLS = [\"search_documents\", \"search_tickets\", \"search_codebase\"] NO_ANSWER_THRESHOLD = 0.16 MAX_STEPS = 6 def decompose(question: str) -> list[str]: \"\"\"把并列问题拆成子问题，单跳问题保持一步。\"\"\" parts = [p.strip() for p in question.split(\"；\") if p.strip()] re",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0282",
+      "query": "config中有哪些值得关注的内容",
+      "relevant_doc_ids": [
+        "code::config.yaml"
+      ],
+      "reference_answer": "service: host: 0.0.0.0 port: 8000 workers: 1 retrieval: bm25_k1: 1.5 bm25_b: 0.75 rrf_k: 60 candidate_k: 30 top_k: 5 use_cross_encoder: false no_answer_threshold: 0.16 ingestion: chunk_size: 420 chunk_overlap: 70 max_chunks_per_doc: 120 evaluation: metric_count: 46 with",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0283",
+      "query": "拒答文案 的说明是什么",
+      "relevant_doc_ids": [
+        "file::无答案拒答策略"
+      ],
+      "reference_answer": "# 无答案拒答策略 ## 为什么要拒答 知识库问答里最危险的不是检索不到，而是检索不到还编造答案。改造前无答案场景误答率 23%，用户会把它当成权威结论。 ## 判定规则 1. 重排后的最高证据分低于阈值 0.16，判定无答案。 2. 问题关键词在证据中的覆盖率低于 0.12，判定为答非所问并触发改写重试。 3. Agent 所有工具均无命中时直接拒答，不再调用生成模型。 ## 拒答文案 统一返回「未在知识库中找到与问题相关的可靠依据，建议补充更具体的关键词或人工确认」，并保留工具调用轨迹供排查。 ## 效果 误答率由 23% 降至 9%。no_answer_false_positiv",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0284",
+      "query": "量子色动力学在知识库里的部署方案是什么，谁负责维护",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0285",
+      "query": "量子色动力学在知识库里的部署方案是什么，文档在哪里",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0286",
+      "query": "请介绍一下agent_orchestrator",
+      "relevant_doc_ids": [
+        "code::agent_orchestrator.py"
+      ],
+      "reference_answer": "\"\"\"Agent 编排示意代码：Function Calling 工具循环与自检。\"\"\" TOOLS = [\"search_documents\", \"search_tickets\", \"search_codebase\"] NO_ANSWER_THRESHOLD = 0.16 MAX_STEPS = 6 def decompose(question: str) -> list[str]: \"\"\"把并列问题拆成子问题，单跳问题保持一步。\"\"\" parts = [p.strip() for p in question.split(\"；\") if p.strip()] re",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0287",
+      "query": "请介绍一下缓存与性能优化",
+      "relevant_doc_ids": [
+        "file::缓存与性能优化"
+      ],
+      "reference_answer": "# 缓存与性能优化 ## 延迟分布 单机 QPS 45、P95 延迟 1.8 秒；纯检索 P95 低于 120 毫秒。主要耗时在重排与 Agent 多轮工具调用。 ## 优化手段 - BM25 倒排表与向量矩阵在进程启动时一次性构建，查询期只读。 - 同义词扩展结果使用 LRU 缓存，缓存 10 万条查询。 - 评测中的消融实验可以关闭，避免重复检索放大耗时。 - 稠密向量与交叉编码器按需加载，默认离线模式不依赖 GPU。 ## 容量规划 1200 份文档约 400 万字，切分后约 1.2 万块；内存占用主要来自 TF-IDF 词表与倒排索引，单机 4GB 内存可承载。",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0288",
+      "query": "切分块 420 字符 的说明是什么",
+      "relevant_doc_ids": [
+        "file::文档解析与切分规范"
+      ],
+      "reference_answer": "# 文档解析与切分规范 ## 支持格式 PDF 使用 pypdf 逐页抽取文本；Word 使用 python-docx 抽取段落与表格；Excel 使用 openpyxl 逐工作表读取，表头与单元格拼成「列=值」形式；Markdown 与纯文本直接读取；工单来自 JSON；代码与 YAML 配置来自代码目录。 ## 切分策略 按标题与段落切分，每个切分块约 420 字符，块间重叠 70 字符。标题作为块的前缀写入文本，解决长文档脱离上下文后难以召回的问题。单文档最多 120 块，避免超大文件拖垮索引。 ## 质量检查 切分块长度建议在 40 到 672 字符之间；过短的碎片需要合并。解析",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0289",
+      "query": "评测体系 的说明是什么",
+      "relevant_doc_ids": [
+        "file::研发效能年度报告_长文档"
+      ],
+      "reference_answer": "# 研发效能年度报告（长文档样例） ## 一、年度概览 本年度研发中心共交付 142 个需求，平均交付周期 6.4 天，较上年缩短 18%。自动化测试覆盖率由 61% 提升至 84%。知识库累计接入 1200 份文档，约 400 万字。 ## 二、检索平台建设 ### 2.1 召回改造 单一向量召回在长文档与同义改写场景漏召明显。全年完成 BM25 与向量双路召回改造，使用 RRF 融合，k 取 60，候选池 30 条。Recall@5 从 71% 提升到 89%。 ### 2.2 重排模型 接入 bge-reranker-base 交叉编码器；CPU 环境下使用多特征重排降级方案。重排",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0290",
+      "query": "从知识库里查一下faithfulness 忠实度的具体结论",
+      "relevant_doc_ids": [
+        "file::RAGAS_评测指标说明"
+      ],
+      "reference_answer": "# RAGAS 评测指标说明 ## 自动化流水线 每次代码或索引改动自动执行 46 项指标，覆盖检索、RAGAS 生成质量、Agent 行为、鲁棒性、工程性能与消融对比六大类。人工验证耗时由 3 小时压缩至 8 分钟，支撑 9 轮迭代。 ## 核心指标 - 检索类：Recall@1/3/5/10、Precision@5/10、MRR@10、MAP@10、NDCG@5/10、HitRate、上下文多样性。 - RAGAS 类：faithfulness（忠实度）、answer_relevancy（答案相关性）、context_precision（上下文精确率）、context_recall（上",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0291",
+      "query": "有没有关于RAGAS_评测指标说明的记录",
+      "relevant_doc_ids": [
+        "file::RAGAS_评测指标说明"
+      ],
+      "reference_answer": "# RAGAS 评测指标说明 ## 自动化流水线 每次代码或索引改动自动执行 46 项指标，覆盖检索、RAGAS 生成质量、Agent 行为、鲁棒性、工程性能与消融对比六大类。人工验证耗时由 3 小时压缩至 8 分钟，支撑 9 轮迭代。 ## 核心指标 - 检索类：Recall@1/3/5/10、Precision@5/10、MRR@10、MAP@10、NDCG@5/10、HitRate、上下文多样性。 - RAGAS 类：faithfulness（忠实度）、answer_relevancy（答案相关性）、context_precision（上下文精确率）、context_recall（上",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0292",
+      "query": "请介绍一下Docker 部署后健康检查失败",
+      "relevant_doc_ids": [
+        "ticket::TKT-1007"
+      ],
+      "reference_answer": "工单编号：TKT-1007 标题：Docker 部署后健康检查失败 description：容器启动后 /health 返回 503，索引目录未挂载导致检索器为空。 status：已解决 priority：P1 root_cause：compose 文件缺少 data 目录 volume。 resolution：挂载 ./data:/app/data，启动时自动重建索引。 owner：运维组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0293",
+      "query": "从知识库里查一下下一年规划的具体结论",
+      "relevant_doc_ids": [
+        "file::研发效能年度报告_长文档"
+      ],
+      "reference_answer": "# 研发效能年度报告（长文档样例） ## 一、年度概览 本年度研发中心共交付 142 个需求，平均交付周期 6.4 天，较上年缩短 18%。自动化测试覆盖率由 61% 提升至 84%。知识库累计接入 1200 份文档，约 400 万字。 ## 二、检索平台建设 ### 2.1 召回改造 单一向量召回在长文档与同义改写场景漏召明显。全年完成 BM25 与向量双路召回改造，使用 RRF 融合，k 取 60，候选池 30 条。Recall@5 从 71% 提升到 89%。 ### 2.2 重排模型 接入 bge-reranker-base 交叉编码器；CPU 环境下使用多特征重排降级方案。重排",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0294",
+      "query": "从知识库里查一下Docker 部署后健康检查失败的具体结论",
+      "relevant_doc_ids": [
+        "ticket::TKT-1007"
+      ],
+      "reference_answer": "工单编号：TKT-1007 标题：Docker 部署后健康检查失败 description：容器启动后 /health 返回 503，索引目录未挂载导致检索器为空。 status：已解决 priority：P1 root_cause：compose 文件缺少 data 目录 volume。 resolution：挂载 ./data:/app/data，启动时自动重建索引。 owner：运维组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0295",
+      "query": "年度报告里的问题与不足部分讲了什么",
+      "relevant_doc_ids": [
+        "file::研发效能年度报告_长文档"
+      ],
+      "reference_answer": "# 研发效能年度报告（长文档样例） ## 一、年度概览 本年度研发中心共交付 142 个需求，平均交付周期 6.4 天，较上年缩短 18%。自动化测试覆盖率由 61% 提升至 84%。知识库累计接入 1200 份文档，约 400 万字。 ## 二、检索平台建设 ### 2.1 召回改造 单一向量召回在长文档与同义改写场景漏召明显。全年完成 BM25 与向量双路召回改造，使用 RRF 融合，k 取 60，候选池 30 条。Recall@5 从 71% 提升到 89%。 ### 2.2 重排模型 接入 bge-reranker-base 交叉编码器；CPU 环境下使用多特征重排降级方案。重排单独贡献约 6 个百分点的 Recall@5 提升。 ### 2.3 无答案治理 无答案场景误答率由 23% 降到 9%，通过证据分数阈值与关键词覆盖率双重判定实现。 ## 三、Agent 能力建",
+      "category": "long_doc",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0296",
+      "query": "无答案问题被编造答案的处理结论是什么",
+      "relevant_doc_ids": [
+        "ticket::TKT-1003"
+      ],
+      "reference_answer": "工单编号：TKT-1003 标题：无答案问题被编造答案 description：用户询问不存在的配置项，系统返回了一段看似合理但实际错误的说明，误答率统计为 23%。 status：已解决 priority：P1 root_cause：生成模块没有证据分数阈值与拒答分支。 resolution：引入 0.16 证据分阈值与关键词覆盖率自检，误答率降至 9%。 owner：算法组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0297",
+      "query": "关于知识库的处理方案，多跳问题只回答了一半里怎么说的",
+      "relevant_doc_ids": [
+        "ticket::TKT-1004"
+      ],
+      "reference_answer": "工单编号：TKT-1004 标题：多跳问题只回答了一半 description：问题同时涉及工单处理结论和文档解决方案，单次检索只命中工单，答案缺少文档侧依据。 status：已解决 priority：P2 root_cause：单次检索无法跨数据源拼接事实。 resolution：上线 Agentic RAG，问题拆解后分别调用工单与文档工具，正确率提升至 82%。 owner：Agent 组",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0298",
+      "query": "重叠 70 字符对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::文档解析与切分规范"
+      ],
+      "reference_answer": "# 文档解析与切分规范 ## 支持格式 PDF 使用 pypdf 逐页抽取文本；Word 使用 python-docx 抽取段落与表格；Excel 使用 openpyxl 逐工作表读取，表头与单元格拼成「列=值」形式；Markdown 与纯文本直接读取；工单来自 JSON；代码与 YAML 配置来自代码目录。 ## 切分策略 按标题与段落切分，每个切分块约 420 字符，块间重叠 70 字符。标题作为块的前缀写入文本，解决长文档脱离上下文后难以召回的问题。单文档最多 120 块，避免超大文件拖垮索引。 ## 质量检查 切分块长度建议在 40 到 672 字符之间；过短的碎片需要合并。解析",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0299",
+      "query": "请给出不存在的配置参数 quantum_cache_size 的默认值，谁负责维护",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0300",
+      "query": "关于排序的处理方案，检索页面卡顿，接口响应延迟超过 3 秒里怎么说的",
+      "relevant_doc_ids": [
+        "ticket::TKT-1001"
+      ],
+      "reference_answer": "工单编号：TKT-1001 标题：检索页面卡顿，接口响应延迟超过 3 秒 description：用户在知识库首页搜索时页面卡顿，/search 接口 P95 响应延迟从 300ms 升到 3.2s，复现于长文档批量导入后的第二天。 status：已解决 priority：P1 root_cause：向量召回候选池过大且未做重排，单次查询返回 200 条候选项。 resolution：把 CANDIDATE_K 收敛到 30 并接入重排模型，延迟回落到 1.8s。 owner：检索组",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0301",
+      "query": "内部区块链钱包的私钥轮换规范在哪里，配置怎么写",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0302",
+      "query": "有没有关于权限过滤在重排之后才生效的记录",
+      "relevant_doc_ids": [
+        "ticket::TKT-1010"
+      ],
+      "reference_answer": "工单编号：TKT-1010 标题：权限过滤在重排之后才生效 description：低权限用户能看到越权文档的引用标题，虽然答案正文未包含敏感信息。 status：处理中 priority：P1 root_cause：过滤条件只作用在生成阶段。 resolution：把权限过滤下沉到召回阶段，改造进行中。 owner：安全组",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0303",
+      "query": "RAGAS 回归未拦住指标退化 的说明是什么",
+      "relevant_doc_ids": [
+        "ticket::TKT-1009"
+      ],
+      "reference_answer": "工单编号：TKT-1009 标题：RAGAS 回归未拦住指标退化 description：一次改动后 recall@5 下降 4 个点，但人工评审到第三轮才发现。 status：已解决 priority：P2 root_cause：缺少 baseline 自动对比。 resolution：评测流水线支持传入 baseline 报告，自动计算 regression_pass_rate。 owner：评测组",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0304",
+      "query": "从知识库里查一下Function Calling 三个工具的具体结论",
+      "relevant_doc_ids": [
+        "file::Agentic_RAG_多跳问答方案"
+      ],
+      "reference_answer": "# Agentic RAG 多跳问答方案 ## 问题 传统单次检索对「A 系统的超时问题在哪个工单里处理过，对应文档给出的解决方案是什么」这类多跳问题无能为力：一次检索只能命中一个事实源，且答案需要跨代码库、工单、文档三类数据源拼接。 ## 流程 1. 问题拆解：把并列或追问式问题拆成最小独立子问题，单跳问题保持一步。 2. 多轮检索：每个子问题通过 Function Calling 选择工具。工具共三个：search_documents（研发文档）、search_tickets（历史工单与缺陷）、search_codebase（代码与配置）。 3. 结果自检：检查证据分数与关键词覆盖率；",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0305",
+      "query": "年度报告里的检索平台建设部分讲了什么",
+      "relevant_doc_ids": [
+        "file::研发效能年度报告_长文档"
+      ],
+      "reference_answer": "# 研发效能年度报告（长文档样例） ## 一、年度概览 本年度研发中心共交付 142 个需求，平均交付周期 6.4 天，较上年缩短 18%。自动化测试覆盖率由 61% 提升至 84%。知识库累计接入 1200 份文档，约 400 万字。 ## 二、检索平台建设 ### 2.1 召回改造 单一向量召回在长文档与同义改写场景漏召明显。全年完成 BM25 与向量双路召回改造，使用 RRF 融合，k 取 60，候选池 30 条。Recall@5 从 71% 提升到 89%。 ### 2.2 重排模型 接入 bge-reranker-base 交叉编码器；CPU 环境下使用多特征重排降级方案。重排单独贡献约 6 个百分点的 Recall@5 提升。 ### 2.3 无答案治理 无答案场景误答率由 23% 降到 9%，通过证据分数阈值与关键词覆盖率双重判定实现。 ## 三、Agent 能力建",
+      "category": "long_doc",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0306",
+      "query": "answer_relevancy对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::RAGAS_评测指标说明"
+      ],
+      "reference_answer": "# RAGAS 评测指标说明 ## 自动化流水线 每次代码或索引改动自动执行 46 项指标，覆盖检索、RAGAS 生成质量、Agent 行为、鲁棒性、工程性能与消融对比六大类。人工验证耗时由 3 小时压缩至 8 分钟，支撑 9 轮迭代。 ## 核心指标 - 检索类：Recall@1/3/5/10、Precision@5/10、MRR@10、MAP@10、NDCG@5/10、HitRate、上下文多样性。 - RAGAS 类：faithfulness（忠实度）、answer_relevancy（答案相关性）、context_precision（上下文精确率）、context_recall（上",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0307",
+      "query": "从知识库里查一下agent_orchestrator的具体结论",
+      "relevant_doc_ids": [
+        "code::agent_orchestrator.py"
+      ],
+      "reference_answer": "\"\"\"Agent 编排示意代码：Function Calling 工具循环与自检。\"\"\" TOOLS = [\"search_documents\", \"search_tickets\", \"search_codebase\"] NO_ANSWER_THRESHOLD = 0.16 MAX_STEPS = 6 def decompose(question: str) -> list[str]: \"\"\"把并列问题拆成子问题，单跳问题保持一步。\"\"\" parts = [p.strip() for p in question.split(\"；\") if p.strip()] re",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0308",
+      "query": "评测体系对应的处理方案是什么",
+      "relevant_doc_ids": [
+        "file::研发效能年度报告_长文档"
+      ],
+      "reference_answer": "# 研发效能年度报告（长文档样例） ## 一、年度概览 本年度研发中心共交付 142 个需求，平均交付周期 6.4 天，较上年缩短 18%。自动化测试覆盖率由 61% 提升至 84%。知识库累计接入 1200 份文档，约 400 万字。 ## 二、检索平台建设 ### 2.1 召回改造 单一向量召回在长文档与同义改写场景漏召明显。全年完成 BM25 与向量双路召回改造，使用 RRF 融合，k 取 60，候选池 30 条。Recall@5 从 71% 提升到 89%。 ### 2.2 重排模型 接入 bge-reranker-base 交叉编码器；CPU 环境下使用多特征重排降级方案。重排",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0309",
+      "query": "从知识库里查一下BM25 与向量双路召回的具体结论",
+      "relevant_doc_ids": [
+        "file::混合检索架构设计"
+      ],
+      "reference_answer": "# 混合检索架构设计 ## 背景与目标 单一向量召回在长文档和同义改写场景存在漏召：长文档被切块后语义被稀释，用户用「页面卡顿」提问而文档写的是「接口响应延迟」时，稠密向量相似度不足。改造目标是在不增加过多延迟的前提下提升召回率与无答案场景的拒答准确率。 ## 双路召回 - BM25 路：Okapi BM25，k1=1.5，b=0.75，负责精确关键词、编号、错误码、专有名词的命中。 - 向量路：默认使用 TF-IDF 稀疏向量加同义词扩展，可选切换 sentence-transformers 稠密向量（BGE-small-zh）。向量路负责语义近似与同义改写。 - 中文分词采用单字加二元",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0310",
+      "query": "关于搜索的处理方案，知识库运营FAQ里怎么说的",
+      "relevant_doc_ids": [
+        "file::知识库运营FAQ"
+      ],
+      "reference_answer": "# 知识库运营 FAQ ## 如何新增文档 把 PDF、Word、Excel 或 Markdown 放入 data/documents 目录，调用 POST /ingest 重建索引。索引重建是原子替换，查询期间不需要停机。 ## 检索效果差怎么办 先确认问题里是否包含文档中的专有名词或编号；如果是同义改写，检查同义词表是否覆盖该表达。长文档问题可以补上章节标题。必要时把 CANDIDATE_K 从 30 调到 50。 ## 为什么回答是拒答 证据分低于 0.16 或关键词覆盖率低于 0.12 时会触发拒答。可以补充更具体的关键词，或确认文档是否真的收录在知识库中。 ## 工单和代码也",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0311",
+      "query": "请介绍一下无答案拒答策略",
+      "relevant_doc_ids": [
+        "file::无答案拒答策略"
+      ],
+      "reference_answer": "# 无答案拒答策略 ## 为什么要拒答 知识库问答里最危险的不是检索不到，而是检索不到还编造答案。改造前无答案场景误答率 23%，用户会把它当成权威结论。 ## 判定规则 1. 重排后的最高证据分低于阈值 0.16，判定无答案。 2. 问题关键词在证据中的覆盖率低于 0.12，判定为答非所问并触发改写重试。 3. Agent 所有工具均无命中时直接拒答，不再调用生成模型。 ## 拒答文案 统一返回「未在知识库中找到与问题相关的可靠依据，建议补充更具体的关键词或人工确认」，并保留工具调用轨迹供排查。 ## 效果 误答率由 23% 降至 9%。no_answer_false_positiv",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0312",
+      "query": "关于知识库的处理方案，Excel 文档导入后表格内容丢失里怎么说的",
+      "relevant_doc_ids": [
+        "ticket::TKT-1005"
+      ],
+      "reference_answer": "工单编号：TKT-1005 标题：Excel 文档导入后表格内容丢失 description：导入带公式的 Excel 后，评测表内容为空，检索不到指标数值。 status：处理中 priority：P2 root_cause：openpyxl 读取公式单元格时未使用 data_only 缓存值。 resolution：改用 data_only=true 读取缓存值，待回归验证。 owner：平台组",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0313",
+      "query": "Agentic_RAG_多跳问答方案的结论是什么，以及FastAPI_服务部署手册有哪些关键点",
+      "relevant_doc_ids": [
+        "file::Agentic_RAG_多跳问答方案",
+        "file::FastAPI_服务部署手册"
+      ],
+      "reference_answer": "# Agentic RAG 多跳问答方案 ## 问题 传统单次检索对「A 系统的超时问题在哪个工单里处理过，对应文档给出的解决方案是什么」这类多跳问题无能为力：一次检索只能命中一个事实源，且答案需要跨代码库、工单、文档三类数据源拼接。 ## 流程 1. 问题拆解：把并列或追问式问题拆成最小独立子问题，单跳问题保持一步。 2. 多轮检索：每个子问题通过 F # FastAPI 服务部署手册 ## 接口 - GET /health：健康检查与索引状态。 - GET /stats：索引规模、检索路配置、重排器信息。 - POST /ingest：重新解析 data 目录并重建索引。 - POST /search：双路召回 + RRF + 重排，返回带分数的候选块。 - POST /ask：Agentic RAG",
+      "category": "multi_hop",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0314",
+      "query": "接口鉴权与权限设计中有哪些值得关注的内容",
+      "relevant_doc_ids": [
+        "file::接口鉴权与权限设计"
+      ],
+      "reference_answer": "# 接口鉴权与权限设计 ## 认证方式 所有写接口（/ingest、/evaluate）需要 Bearer Token；读接口默认开放，但支持按空间做文档级权限过滤。Function Calling 的工具调用继承调用者身份。 ## 角色 admin 可重建索引和运行评测；editor 可上传文档；viewer 只能检索和问答。权限过滤在召回阶段生效，避免越权内容进入重排和答案。 ## 审计 每次问答记录问题、工具调用链、引用文档与耗时；评测报告保留 baseline 对比结果，便于追踪改动影响。",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0315",
+      "query": "谁在 1999 年提交了这个仓库的 GraphQL 迁移工单，有没有历史工单",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0316",
+      "query": "关于评估的处理方案，研发效能年度报告_长文档里怎么说的",
+      "relevant_doc_ids": [
+        "file::研发效能年度报告_长文档"
+      ],
+      "reference_answer": "# 研发效能年度报告（长文档样例） ## 一、年度概览 本年度研发中心共交付 142 个需求，平均交付周期 6.4 天，较上年缩短 18%。自动化测试覆盖率由 61% 提升至 84%。知识库累计接入 1200 份文档，约 400 万字。 ## 二、检索平台建设 ### 2.1 召回改造 单一向量召回在长文档与同义改写场景漏召明显。全年完成 BM25 与向量双路召回改造，使用 RRF 融合，k 取 60，候选池 30 条。Recall@5 从 71% 提升到 89%。 ### 2.2 重排模型 接入 bge-reranker-base 交叉编码器；CPU 环境下使用多特征重排降级方案。重排",
+      "category": "synonym",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0317",
+      "query": "请介绍一下文档解析与切分规范",
+      "relevant_doc_ids": [
+        "file::文档解析与切分规范"
+      ],
+      "reference_answer": "# 文档解析与切分规范 ## 支持格式 PDF 使用 pypdf 逐页抽取文本；Word 使用 python-docx 抽取段落与表格；Excel 使用 openpyxl 逐工作表读取，表头与单元格拼成「列=值」形式；Markdown 与纯文本直接读取；工单来自 JSON；代码与 YAML 配置来自代码目录。 ## 切分策略 按标题与段落切分，每个切分块约 420 字符，块间重叠 70 字符。标题作为块的前缀写入文本，解决长文档脱离上下文后难以召回的问题。单文档最多 120 块，避免超大文件拖垮索引。 ## 质量检查 切分块长度建议在 40 到 672 字符之间；过短的碎片需要合并。解析",
+      "category": "single",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0318",
+      "query": "帮我梳理一下混合检索架构设计的关键要点",
+      "relevant_doc_ids": [
+        "file::混合检索架构设计"
+      ],
+      "reference_answer": "# 混合检索架构设计 ## 背景与目标 单一向量召回在长文档和同义改写场景存在漏召：长文档被切块后语义被稀释，用户用「页面卡顿」提问而文档写的是「接口响应延迟」时，稠密向量相似度不足。改造目标是在不增加过多延迟的前提下提升召回率与无答案场景的拒答准确率。 ## 双路召回 - BM25 路：Okapi BM25，k1=1.5，b=0.75，负责精确关键词、编号、错误码、专有名词的命中。 - 向量路：默认使用 TF-IDF 稀疏向量加同义词扩展，可选切换 sentence-transformers 稠密向量（BGE-small-zh）。向量路负责语义近似与同义改写。 - 中文分词采用单字加二元",
+      "category": "paraphrase",
+      "is_no_answer": false
+    },
+    {
+      "id": "EVAL-0319",
+      "query": "公司 2035 年的 Mars colony 排期如何，谁负责维护",
+      "relevant_doc_ids": [],
+      "reference_answer": "",
+      "category": "no_answer",
+      "is_no_answer": true
+    },
+    {
+      "id": "EVAL-0320",
+      "query": "从知识库里查一下误答率 23% 降至 9%的具体结论",
+      "relevant_doc_ids": [
+        "file::无答案拒答策略"
+      ],
+      "reference_answer": "# 无答案拒答策略 ## 为什么要拒答 知识库问答里最危险的不是检索不到，而是检索不到还编造答案。改造前无答案场景误答率 23%，用户会把它当成权威结论。 ## 判定规则 1. 重排后的最高证据分低于阈值 0.16，判定无答案。 2. 问题关键词在证据中的覆盖率低于 0.12，判定为答非所问并触发改写重试。 3. Agent 所有工具均无命中时直接拒答，不再调用生成模型。 ## 拒答文案 统一返回「未在知识库中找到与问题相关的可靠依据，建议补充更具体的关键词或人工确认」，并保留工具调用轨迹供排查。 ## 效果 误答率由 23% 降至 9%。no_answer_false_positiv",
+      "category": "paraphrase",
+      "is_no_answer": false
+    }
+  ]
+}

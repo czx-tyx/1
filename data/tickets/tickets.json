@@ -1,0 +1,102 @@
+[
+  {
+    "id": "TKT-1001",
+    "title": "检索页面卡顿，接口响应延迟超过 3 秒",
+    "description": "用户在知识库首页搜索时页面卡顿，/search 接口 P95 响应延迟从 300ms 升到 3.2s，复现于长文档批量导入后的第二天。",
+    "status": "已解决",
+    "priority": "P1",
+    "root_cause": "向量召回候选池过大且未做重排，单次查询返回 200 条候选项。",
+    "resolution": "把 CANDIDATE_K 收敛到 30 并接入重排模型，延迟回落到 1.8s。",
+    "owner": "检索组"
+  },
+  {
+    "id": "TKT-1002",
+    "title": "同义改写问法召回不到目标文档",
+    "description": "文档写的是接口响应延迟，用户问页面卡顿，纯向量检索 Top5 未命中目标文档。",
+    "status": "已解决",
+    "priority": "P2",
+    "root_cause": "单一向量召回对字面无交集的中文表达敏感。",
+    "resolution": "改造为 BM25 + 向量双路召回，RRF 融合后 Recall@5 提升至 89%。",
+    "owner": "检索组"
+  },
+  {
+    "id": "TKT-1003",
+    "title": "无答案问题被编造答案",
+    "description": "用户询问不存在的配置项，系统返回了一段看似合理但实际错误的说明，误答率统计为 23%。",
+    "status": "已解决",
+    "priority": "P1",
+    "root_cause": "生成模块没有证据分数阈值与拒答分支。",
+    "resolution": "引入 0.16 证据分阈值与关键词覆盖率自检，误答率降至 9%。",
+    "owner": "算法组"
+  },
+  {
+    "id": "TKT-1004",
+    "title": "多跳问题只回答了一半",
+    "description": "问题同时涉及工单处理结论和文档解决方案，单次检索只命中工单，答案缺少文档侧依据。",
+    "status": "已解决",
+    "priority": "P2",
+    "root_cause": "单次检索无法跨数据源拼接事实。",
+    "resolution": "上线 Agentic RAG，问题拆解后分别调用工单与文档工具，正确率提升至 82%。",
+    "owner": "Agent 组"
+  },
+  {
+    "id": "TKT-1005",
+    "title": "Excel 文档导入后表格内容丢失",
+    "description": "导入带公式的 Excel 后，评测表内容为空，检索不到指标数值。",
+    "status": "处理中",
+    "priority": "P2",
+    "root_cause": "openpyxl 读取公式单元格时未使用 data_only 缓存值。",
+    "resolution": "改用 data_only=true 读取缓存值，待回归验证。",
+    "owner": "平台组"
+  },
+  {
+    "id": "TKT-1006",
+    "title": "扫描版 PDF 解析为空",
+    "description": "部分老版制度 PDF 是扫描件，pypdf 抽取不到文本层，索引里没有内容。",
+    "status": "处理中",
+    "priority": "P3",
+    "root_cause": "源文件没有文本层。",
+    "resolution": "评估接入 OCR 前置流程。",
+    "owner": "平台组"
+  },
+  {
+    "id": "TKT-1007",
+    "title": "Docker 部署后健康检查失败",
+    "description": "容器启动后 /health 返回 503，索引目录未挂载导致检索器为空。",
+    "status": "已解决",
+    "priority": "P1",
+    "root_cause": "compose 文件缺少 data 目录 volume。",
+    "resolution": "挂载 ./data:/app/data，启动时自动重建索引。",
+    "owner": "运维组"
+  },
+  {
+    "id": "TKT-1008",
+    "title": "长文档章节问题召回错误",
+    "description": "年度报告中的「评测体系」章节问题召回到了「年度概览」，章节标题没有进入切分块。",
+    "status": "已解决",
+    "priority": "P2",
+    "root_cause": "切分时丢弃了标题上下文。",
+    "resolution": "切分块文本前缀加入标题路径，长文档 Recall@5 提升明显。",
+    "owner": "检索组"
+  },
+  {
+    "id": "TKT-1009",
+    "title": "RAGAS 回归未拦住指标退化",
+    "description": "一次改动后 recall@5 下降 4 个点，但人工评审到第三轮才发现。",
+    "status": "已解决",
+    "priority": "P2",
+    "root_cause": "缺少 baseline 自动对比。",
+    "resolution": "评测流水线支持传入 baseline 报告，自动计算 regression_pass_rate。",
+    "owner": "评测组"
+  },
+  {
+    "id": "TKT-1010",
+    "title": "权限过滤在重排之后才生效",
+    "description": "低权限用户能看到越权文档的引用标题，虽然答案正文未包含敏感信息。",
+    "status": "处理中",
+    "priority": "P1",
+    "root_cause": "过滤条件只作用在生成阶段。",
+    "resolution": "把权限过滤下沉到召回阶段，改造进行中。",
+    "owner": "安全组"
+  }
+]

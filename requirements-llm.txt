@@ -1,0 +1,4 @@
+# 可选增强：接入真实语义向量、交叉编码器重排、RAGAS LLM Judge
+# 安装后会由配置自动切换；不安装时系统使用内置的离线可运行实现。
+sentence-transformers>=3.0
+ragas>=0.2.0
